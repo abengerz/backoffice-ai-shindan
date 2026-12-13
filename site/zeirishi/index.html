@@ -505,11 +505,22 @@ footer.site a:hover{color:var(--ai)}
    ------------------------------------------------------------------------- */
 (function(){
  const $=id=>document.getElementById(id);
+ /* 専用Googleフォーム「税理士事務所むけ AIパートナープラン｜お申し込み」。
+    回答は「アベンジャーズ_問い合わせ」スプレッドシートに入る。
+    県・人数・件数・関心は選択式なので、送る文字列はフォーム側の選択肢と
+    1字でも違うと送信が弾かれる。上の <select> とそろえてある。 */
  const FORM={
-   action:"https://docs.google.com/forms/d/e/1FAIpQLSf50prXwQIG-6SyIUWuhsFDrz88ynzap4OCnrccrnNUta6h6A/formResponse",
-   co:"entry.430180338", nm:"entry.1511207618", ml:"entry.1296369608", tl:"entry.841667301",
-   pref:"entry.1188164056", city:"entry.790976469", ind:"entry.750337226",
-   want:"entry.1864532946", msg:"entry.256868810"
+   action:"https://docs.google.com/forms/d/e/1FAIpQLSeEL1njR5azw1-I00T8NwCer1ufTbeysxNpGbOrjfjprv9mwQ/formResponse",
+   co:"entry.1615310939",   /* 事務所名 */
+   nm:"entry.487606533",    /* お名前 */
+   ml:"entry.164472722",    /* メールアドレス */
+   tl:"entry.452379162",    /* 電話番号 */
+   pref:"entry.380776724",  /* 県（選択式・必須） */
+   city:"entry.1496488129", /* 市区町村 */
+   size:"entry.731521468",  /* 事務所の人数（選択式） */
+   kk:"entry.1113557927",   /* 顧問先の件数（選択式） */
+   kanshin:"entry.99320108",/* いま関心があるもの（選択式） */
+   msg:"entry.1815231780"   /* いま困っていること */
  };
  const f=$("leadform"); if(!f) return;
  f.addEventListener("submit",function(e){
@@ -519,27 +530,18 @@ footer.site a:hover{color:var(--ai)}
    err.hidden=true; btn.disabled=true; btn.textContent="送信しています…";
    if($("hp").value){ f.hidden=true; $("leaddone").hidden=false; return; }
 
-   const msg=[
-     "【税理士事務所むけ AIパートナープランからの申し込み】",
-     "事務所の人数：" + ($("f_sz").value||"未記入"),
-     "顧問先の件数：" + ($("f_kk").value||"未記入"),
-     "関心："       + $("f_in").value,
-     "",
-     "■ ご本人の記入",
-     ($("f_msg").value||"（記入なし）")
-   ].join("\n");
-
    const d=new URLSearchParams();
    d.append("fvv","1");
-   d.append(FORM.co,  $("f_co").value);
-   d.append(FORM.nm,  $("f_nm").value);
-   d.append(FORM.ml,  $("f_ml").value);
-   d.append(FORM.tl,  $("f_tl").value);
-   d.append(FORM.pref,$("f_pr").value);
-   d.append(FORM.city,$("f_ct").value);
-   d.append(FORM.ind, "学術研究、専門・技術サービス業");
-   d.append(FORM.want,"IT・DXを進めたい");
-   d.append(FORM.msg, msg);
+   d.append(FORM.co,     $("f_co").value);
+   d.append(FORM.nm,     $("f_nm").value);
+   d.append(FORM.ml,     $("f_ml").value);
+   d.append(FORM.tl,     $("f_tl").value);
+   d.append(FORM.pref,   $("f_pr").value);
+   d.append(FORM.city,   $("f_ct").value);
+   d.append(FORM.size,   $("f_sz").value);
+   d.append(FORM.kk,     $("f_kk").value);
+   d.append(FORM.kanshin,$("f_in").value);
+   d.append(FORM.msg,    $("f_msg").value||"（記入なし）");
 
    fetch(FORM.action,{method:"POST",mode:"no-cors",body:d})
      .then(()=>{ f.hidden=true; $("leaddone").hidden=false;

@@ -641,7 +641,7 @@ const addOns=()=>A.tasks.filter(t=>!BASE_TASKS.includes(t))
 
 /* ========== 状態 ========== */
 let A={ind:null,pref:null,emp:null,tasks:[],kaikei:null,ai:null,zokujin:null,hours:-1};
-let qi=0, SAVE=0, NOW=0, AFTER=0, WAGE=2500, TOOL=0, SCORE=0, RANK="—";
+let qi=0, SAVE=0, NOW=0, AFTER=0, WAGE=2500, TOOL=0, SCORE=0, RANK="—", PLANTXT="";
 const $=id=>document.getElementById(id);
 const has=t=>A.tasks.includes(t);
 const seats=()=>Math.max(2,Math.min(12,Math.round(EMPS[A.emp].n/6)+1));
@@ -831,6 +831,13 @@ function renderPlans(){
 
   $("zeirishiNote").hidden = (A.ind!=="shigyo");
   const AD=addOns();
+  /* 申し込みフォームの「プラン別の月の収支」に入れるぶん */
+  PLANTXT=P.map(p=>{
+    const net=Math.round(p.freed-TOOL-p.month);
+    const back=(p.init>0&&net>0)?Math.max(1,Math.ceil(p.init/net)):null;
+    return `${p.nm}：初期 ${yen(p.init)}円＋月 ${yen(p.month)}円 → 月の収支 ${net>0?"＋":""}${yen(net)}円`
+         + (back?`（初期は${back}か月で回収）`:"");
+  }).join("\n");
   $("plans").innerHTML=P.map(p=>{
     const net=p.freed-TOOL-p.month;
     const back=(p.init>0&&net>0)?Math.max(1,Math.ceil(p.init/net)):null;
@@ -859,31 +866,36 @@ function renderPlans(){
 
 /* --- 共有 --- */
 /* ===== 申し込みフォーム =====================================================
-   いまは九州補助金ナビと同じGoogleフォームに送っている。項目がそのまま使えるため。
-   専用フォームを作ったら、下の FORM の action と entry 番号を差し替えるだけでよい。
-   取り方：フォームの「プレビュー」→ 右クリック「ページのソースを表示」→
-   entry.123456789 を項目の順に拾う。
+   専用Googleフォーム「バックオフィスAI診断｜無料相談のお申し込み」に送る。
+   回答は「アベンジャーズ_問い合わせ」スプレッドシートに入る。
+   診断結果は1つの文章ではなく、項目ごとに列を分けて送っている。
+   県・業種・従業員数・時期は選択式なので、送る文字列は
+   フォーム側の選択肢と1字でも違うと送信が弾かれる。
+   いまはサイトのラベル（INDUSTRIES.l / EMPS.l / PREFS[1]）とそろえてある。
+   entry番号の取り方：フォームを開いてソースの entry.123456789 を拾う。
    ------------------------------------------------------------------------- */
 const FORM={
-  action:"https://docs.google.com/forms/d/e/1FAIpQLSf50prXwQIG-6SyIUWuhsFDrz88ynzap4OCnrccrnNUta6h6A/formResponse",
-  co  :"entry.430180338",   /* 会社名・屋号 */
-  nm  :"entry.1511207618",  /* お名前 */
-  ml  :"entry.1296369608",  /* メールアドレス */
-  tl  :"entry.841667301",   /* 電話番号 */
-  pref:"entry.1188164056",  /* 県 */
-  city:"entry.790976469",   /* 市区町村 */
-  ind :"entry.750337226",   /* 業種（産業分類の選択肢に合わせる） */
-  emp :"entry.474631954",   /* 従業員数 */
-  when:"entry.1692219564",  /* 時期 */
-  want:"entry.1864532946",  /* やりたいこと（必須項目） */
-  msg :"entry.256868810"    /* 相談内容（ここに診断結果を全部入れる） */
+  action:"https://docs.google.com/forms/d/e/1FAIpQLSdhFePnABLsnaXR7Sctp6D2t6-72rSNYj5XP-ZpVrehYtChDQ/formResponse",
+  co   :"entry.2086008887",  /* 会社名・屋号 */
+  nm   :"entry.1602464901",  /* お名前 */
+  ml   :"entry.134290034",   /* メールアドレス */
+  tl   :"entry.847723529",   /* 電話番号 */
+  pref :"entry.1461560991",  /* 事業所のある県（選択式） */
+  city :"entry.1508396149",  /* 市区町村 */
+  ind  :"entry.1714561735",  /* 業種（選択式） */
+  emp  :"entry.709751766",   /* 従業員数（選択式） */
+  when :"entry.1847074812",  /* いつごろ始めたいか（選択式） */
+  score:"entry.1931809885",  /* スコア */
+  rank :"entry.1045628132",  /* ランク */
+  tasks:"entry.1744205175",  /* 減らしたい業務 */
+  now  :"entry.694299055",   /* いまの事務時間（月・時間） */
+  after:"entry.1994179274",  /* 導入後の事務時間（月・時間） */
+  tool :"entry.1798738685",  /* 想定ツール代（月・円） */
+  wage :"entry.1791319139",  /* 時間単価の設定（円） */
+  plans:"entry.1173573157",  /* プラン別の月の収支 */
+  detail:"entry.1346771421", /* ツール内訳 */
+  msg  :"entry.1528757832"   /* いちばん困っていること */
 };
-/* 診断の業種 → 補助金ナビのフォームにある産業分類の選択肢 */
-const IND2FORM={kensetsu:"建設業",inshoku:"宿泊業、飲食サービス業",kouri:"卸売業、小売業",
-  shukuhaku:"宿泊業、飲食サービス業",kaigo:"医療、福祉",unyu:"運輸業、郵便業",seizo:"製造業",
-  fudosan:"不動産業、物品賃貸業",shigyo:"学術研究、専門・技術サービス業",
-  biyo:"生活関連サービス業、娯楽業",nousui:"農業、林業",other:"サービス業（他に分類されないもの）"};
-const EMP2FORM=["1人（個人事業主）","2〜5人","6〜20人","21〜50人","51〜100人","101人以上"];
 
 function openForm(){
   const f=$("leadform");
@@ -894,25 +906,7 @@ function openForm(){
   setTimeout(()=>$("f_co").focus(),400);
 }
 
-/* 診断の中身を、人が読める1本のテキストにまとめる */
-function resultText(){
-  const ind=INDUSTRIES.find(x=>x.id===A.ind)||{l:"—"}, emp=EMPS[A.emp];
-  const pref=(PREFS.find(x=>x[0]===A.pref)||["","—"])[1];
-  const tasks=A.tasks.map(t=>(TASKS.find(x=>x.id===t)||{l:t}).l).join("・")||"なし";
-  const rows=priceRows().map(r=>`${r.nm} ${yen(r.yen)}円`).join(" / ");
-  return [
-   "【バックオフィスAI診断からの申し込み】",
-   `業種：${ind.l}／エリア：${pref}／従業員数：${emp.l}`,
-   `スコア：${SCORE}点（ランク${RANK}）`,
-   `減らしたい業務：${tasks}`,
-   `いまの事務時間：月 約${Math.round(NOW)}時間 → 導入後 約${Math.round(AFTER)}時間`,
-   `想定ツール代：月 ${yen(TOOL)}円（${rows}）`,
-   `時間単価の設定：${yen(WAGE)}円`,
-   "",
-   "■ ご本人の記入",
-   ($("f_msg").value||"（記入なし）")
-  ].join("\n");
-}
+/* 診断の数字はフォームの列に分けて送るので、ここは本人の記入ぶんだけ */
 
 document.addEventListener("submit",function(e){
   if(e.target.id!=="leadform") return;
@@ -922,19 +916,34 @@ document.addEventListener("submit",function(e){
   err.hidden=true; btn.disabled=true; btn.textContent="送信しています…";
   if($("hp").value){ f.hidden=true; $("leaddone").hidden=false; return; }  /* ボット避け */
 
+  const ind=INDUSTRIES.find(x=>x.id===A.ind)||{l:""};
+  const tasks=A.tasks.map(t=>(TASKS.find(x=>x.id===t)||{l:t}).l).join("・")||"なし";
+
   const d=new URLSearchParams();
   d.append("fvv","1");
+  /* このフォームはページ区切りで2ページある。pageHistory を送らないと
+     2ページ目（診断結果の項目）がまるごと無視されて空欄になる。 */
+  d.append("pageHistory","0,1");
   d.append(FORM.co,  $("f_co").value);
   d.append(FORM.nm,  $("f_nm").value);
   d.append(FORM.ml,  $("f_ml").value);
   d.append(FORM.tl,  $("f_tl").value);
   d.append(FORM.pref,(PREFS.find(x=>x[0]===A.pref)||["",""])[1]);
   d.append(FORM.city,$("f_ct").value);
-  d.append(FORM.ind, IND2FORM[A.ind]||"分類不能の産業");
-  d.append(FORM.emp, EMP2FORM[A.emp]||"");
+  d.append(FORM.ind, ind.l);
+  d.append(FORM.emp, (EMPS[A.emp]||{l:""}).l);
   d.append(FORM.when,$("f_wh").value);
-  d.append(FORM.want,"IT・DXを進めたい");
-  d.append(FORM.msg, resultText());
+  /* ここから下は診断結果。人が入れるものではない */
+  d.append(FORM.score, String(SCORE));
+  d.append(FORM.rank,  RANK);
+  d.append(FORM.tasks, tasks);
+  d.append(FORM.now,   String(Math.round(NOW)));
+  d.append(FORM.after, String(Math.round(AFTER)));
+  d.append(FORM.tool,  String(TOOL));
+  d.append(FORM.wage,  String(WAGE));
+  d.append(FORM.plans, PLANTXT);
+  d.append(FORM.detail,priceRows().map(r=>`${r.nm} ${yen(r.yen)}円（${r.plan}）`).join("\n"));
+  d.append(FORM.msg,   $("f_msg").value||"（記入なし）");
 
   fetch(FORM.action,{method:"POST",mode:"no-cors",body:d})
     .then(()=>{ f.hidden=true; $("leaddone").hidden=false;
