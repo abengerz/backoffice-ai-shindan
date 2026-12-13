@@ -700,9 +700,9 @@ function priceRows(){
 const BAND          = ["小規模枠","小規模枠","","中規模枠","大規模枠","大規模枠"];
 const FEE_SELF      = 39800;  /* 買い切り・全規模共通 */
 const FEE_BANSO_INIT= [ 50000, 50000,100000,200000,300000,300000];
-const FEE_BANSO     = [ 29800, 29800, 98000,148000,298000,298000];
+const FEE_BANSO     = [ 29800, 29800, 98000,148000,298000,398000];
 const FEE_BPO_INIT  = 0;      /* フルBPOは全規模とも初期0円 */
-const FEE_BPO       = [ 48900, 48900,150000,250000,400000,400000];
+const FEE_BPO       = [ 48900, 59800,150000,250000,400000,500000];
 const FEE_KANSA     = 25000;
 /* 伴走・フルBPOの月額は「記帳・請求・支払」までの基本料金。
    労務（給与・勤怠・入退社）やそれ以外を足すと、見積もりで上がる。 */
@@ -902,22 +902,45 @@ function renderPlans(){
 
   $("zeirishiNote").hidden = (A.ind!=="shigyo");
   const AD=addOns();
-  /* 申し込みフォームの「プラン別の月の収支」に入れるぶん */
-  PLANTXT=P.map(p=>{
-    const net=Math.round(p.freed-TOOL-p.month);
+
+  /* 社長ひとりの会社に伴走・フルBPOは出さない。
+     この規模は空く時間を人件費に換算しても支援料に届かず、どう値付けしても
+     「月の収支マイナス」しか出ない。選択肢ではなく断る理由を並べることになる。
+     買い切りのセルフだけを出して、必要になったら伴走に移ってもらう。 */
+  const PLANS = (e===0) ? P.filter(x=>x.id==="self") : P;
+
+  /* 申し込みフォームの「プラン別の月の収支」に入れるぶん。
+     ツール代は収支に含めない（理由は下の net の定義を参照） */
+  PLANTXT=PLANS.map(p=>{
+    const net=Math.round(p.freed-p.month);
     const back=(p.init>0&&net>0)?Math.max(1,Math.ceil(p.init/net)):null;
     return `${p.nm}：初期 ${yen(p.init)}円＋月 ${yen(p.month)}円 → 月の収支 ${net>0?"＋":""}${yen(net)}円`
          + (back?`（初期は${back}か月で回収）`:"");
   }).join("\n");
-  $("plans").innerHTML=P.map(p=>{
-    const net=p.freed-TOOL-p.month;
+  $("plans").innerHTML=PLANS.map(p=>{
+    /* 収支からツール代を引かない。
+       freee・Claude・Notion・Google Workspaceは経理のために買う道具ではなく、
+       会社がどのみち払うIT費用。とくにGoogle Workspaceは全社員ぶん、Claudeも
+       席数ぶんかかるので、これを「経理を楽にするコスト」として全額ぶつけると
+       21人以上はどんな値付けでも必ず赤字に見える。
+       ツール代は消さずに、このすぐ下の内訳表に分けて出している。 */
+    const net=p.freed-p.month;
     const back=(p.init>0&&net>0)?Math.max(1,Math.ceil(p.init/net)):null;
     const line=net>0
       ? `<div style="margin-top:14px;padding:13px 15px;background:rgba(48,168,176,.08);border-radius:10px;font-size:13px;line-height:1.75">
            月の収支 <b style="font-family:var(--serif);font-size:17px;color:var(--ai)">＋${yen(Math.round(net))}円</b>
            ${back?(back<=24?`<br>初期ぶんは <b>${back}か月</b> で取り返せます。`:`<br>ただし初期ぶんの回収には2年以上かかります。範囲をしぼったほうがよさそうです。`)
                  :(p.init===0?`<br>初期費用がないので、<b>初月から</b>黒字です。`:"")}
-           ${p.month&&AD.length?`<br><span style="color:var(--ink-55)">下限の月額で計算しています。範囲を広げるぶん、この数字は下がります。</span>`:""}</div>`
+           ${p.month&&AD.length?`<br><span style="color:var(--ink-55)">下限の月額で計算しています。範囲を広げるぶん、この数字は下がります。</span>`:""}
+           <br><span style="color:var(--ink-55)">freeeなどのツール代（月 ${yen(TOOL)}円）は、この計算に入れていません。経理のためだけに買うものではないので、下の内訳表に分けて出しています。</span></div>`
+      /* フルBPOは「空く時間ぶんの人件費」では測れない。
+         実務を丸ごと外に出す選択なので、比べる相手は採用1名ぶんのコスト。
+         ここで「費用のほうが大きい」とだけ出すと、判断を誤らせる。 */
+      : p.id==="bpo"
+      ? `<div style="margin-top:14px;padding:13px 15px;background:var(--ice);border-radius:10px;font-size:13px;line-height:1.75">
+           空く時間を人件費に置き換えると <b>月 ${yen(Math.round(p.freed))}円</b>ぶん。月額のほうが大きく出ます。<br>
+           ただしフルBPOは、<b>経理担当を置かない</b>という選び方です。採用・教育・引き継ぎ・急な退職がなくなるぶんも含めて、
+           <b>1名雇うより安く収まるか</b>で見てください。</div>`
       : `<div style="margin-top:14px;padding:13px 15px;background:var(--ice);border-radius:10px;font-size:13px;line-height:1.75">
            この規模では、空く時間の人件費より費用のほうが大きくなります。<br>無理に全部そろえず、<b>いちばん重い1業務だけ</b>から始めるのが現実的です。</div>`;
     return `<div class="plan${p.rec?" rec":""}">${p.rec?'<span class="badge">いちばん多い</span>':""}
@@ -930,7 +953,21 @@ function renderPlans(){
       ${line}
       <p style="font-size:12.5px;color:var(--ink-55);margin:13px 0 0;line-height:1.75">${p.tail}</p>
     </div>`;
-  }).join("");
+  }).join("")
+  /* 1人の会社にはセルフしか出さないので、カードが1枚だと間が抜ける。
+     「なぜ2つ出していないか」を2枚目に置いて、隠しているのではないと分かるようにする。 */
+  + (e===0?`<div class="plan" style="background:var(--ice);border-style:dashed">
+      <h4>伴走・フルBPOは出していません</h4>
+      <div class="for">社長ひとりの会社には、正直に合わないためです</div>
+      <ul>
+        <li>この規模で空く事務時間は <b>月${Math.round(NOW)}時間ほど</b>。人を雇って空ける時間ではありません</li>
+        <li>社長自身の時間なので、空いても<b>その場で現金にはなりません</b>。支援料は毎月現金で出ていきます</li>
+        <li>つまり、どう値付けしても毎月の持ち出しになります。<b>すすめられません</b></li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--ink-55);margin:13px 0 0;line-height:1.75">
+        人を採る前に仕組みだけ先に作っておきたい、という場合はセルフが向いています。
+        <b>人が増えてからの切り替え</b>でも遅くありません。</p>
+    </div>`:"");
 
   $("planfor").textContent="税別／"+EMPS[e].l+"の場合"+(BAND[e]?"（"+BAND[e]+"）":"");
 }

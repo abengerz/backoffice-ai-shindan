@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>競合の料金比較｜株式会社アベンジャーズ</title>
+<style>
+@page{size:A4;margin:14mm 13mm 12mm}
+:root{
+  --ink:#23272F; --ink-70:#5A5F69; --ink-45:#8A8F97;
+  --rule:#DCDFE3; --rule-2:#EDEFF2; --ice:#F2F5F7;
+  --ai:#30A8B0; --ai-dk:#1F7A80; --sun:#F4C542;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  color:var(--ink);font-size:9.6pt;line-height:1.72;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"palt" 1;
+}
+.page{page-break-after:always}
+.page:last-child{page-break-after:auto}
+
+/* ヘッダー */
+header{display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:2.2pt solid var(--ink);padding-bottom:7pt;margin-bottom:16pt}
+header .ttl{font-size:19pt;font-weight:800;letter-spacing:.02em;line-height:1.25}
+header .ttl small{display:block;font-size:8.2pt;font-weight:700;letter-spacing:.22em;
+  color:var(--ai);margin-bottom:5pt}
+header .meta{text-align:right;font-size:8.2pt;color:var(--ink-45);line-height:1.6;white-space:nowrap}
+header .meta b{display:block;color:var(--ink);font-size:9.6pt;font-weight:700;letter-spacing:.02em}
+
+h2{font-size:11.5pt;font-weight:800;letter-spacing:.03em;margin:18pt 0 7pt;
+  padding-left:8pt;border-left:3pt solid var(--ai)}
+h2:first-of-type{margin-top:0}
+h2 span{font-size:8.2pt;font-weight:600;color:var(--ink-45);margin-left:9pt;letter-spacing:0}
+.lead{font-size:9pt;color:var(--ink-70);margin-bottom:8pt}
+
+table{width:100%;border-collapse:collapse;margin-bottom:5pt}
+th{background:var(--ink);color:#fff;font-size:8pt;font-weight:700;letter-spacing:.06em;
+  text-align:left;padding:5.5pt 9pt}
+th.r,td.r{text-align:right}
+td{border-bottom:.6pt solid var(--rule-2);padding:6pt 9pt;vertical-align:middle}
+tbody tr:last-child td{border-bottom:.6pt solid var(--rule)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+td.sub{color:var(--ink-70);font-size:8.6pt}
+tr.hl td{background:#F0F9FA}
+tr.total td{background:var(--ice);font-weight:800;border-bottom:none}
+.tag{display:inline-block;background:var(--ai);color:#fff;font-size:7.4pt;font-weight:700;
+  padding:1.2pt 6pt;border-radius:7pt;letter-spacing:.04em;margin-left:5pt;vertical-align:1pt}
+.tag.gray{background:var(--ink-45)}
+.tag.sun{background:var(--sun);color:var(--ink)}
+
+.note{font-size:8.2pt;color:var(--ink-70);line-height:1.72;margin-top:5pt}
+.note b{color:var(--ink)}
+.src{font-size:7.6pt;color:var(--ink-45);margin-top:3pt;word-break:break-all}
+
+.box{border:.8pt solid var(--rule);background:#fff;padding:10pt 13pt;margin-top:9pt}
+.box.tealed{border-color:var(--ai);background:#F4FBFB}
+.box h3{font-size:9.6pt;font-weight:800;margin-bottom:4pt}
+
+.cols{display:flex;gap:11pt;margin-top:9pt}
+.cols>div{flex:1;border:.8pt solid var(--rule);padding:9pt 11pt}
+.cols h3{font-size:9.6pt;font-weight:800;margin-bottom:3pt}
+.cols .who{font-size:8pt;color:var(--ai-dk);font-weight:700;margin-bottom:5pt}
+.cols ul{list-style:none;font-size:8.4pt;color:var(--ink-70);line-height:1.68}
+.cols li{padding-left:8pt;position:relative;margin-bottom:1.5pt}
+.cols li::before{content:"";position:absolute;left:0;top:5.2pt;width:3pt;height:3pt;
+  border-radius:50%;background:var(--ai)}
+
+/* 2ページ目は項目が多いので詰める */
+.compact h2{margin:9pt 0 4pt;font-size:10.4pt}
+.compact th{padding:4pt 9pt;font-size:7.6pt}
+.compact td{padding:3pt 9pt;font-size:8.7pt}
+.compact .note{font-size:7.8pt;line-height:1.6;margin-top:3pt}
+.compact .lead{font-size:8.6pt;margin-bottom:6pt}
+.compact table{margin-bottom:3pt}
+.compact .box{padding:7pt 11pt;margin-top:7pt}
+.compact footer{margin-top:9pt}
+
+footer{margin-top:14pt;padding-top:7pt;border-top:.8pt solid var(--rule);
+  display:flex;justify-content:space-between;font-size:7.8pt;color:var(--ink-45)}
+
+/* 競合比較ならでは */
+.band3{display:flex;gap:0;margin:10pt 0 4pt;align-items:stretch}
+.band3>div{flex:1;padding:8pt 10pt;border:.8pt solid var(--rule);border-right:none;text-align:center}
+.band3>div:last-child{border-right:.8pt solid var(--rule)}
+.band3 .yen{font-size:11pt;font-weight:800;letter-spacing:.01em;display:block}
+.band3 .who{font-size:7.8pt;color:var(--ink-70);margin-top:2pt;line-height:1.5}
+.band3 .lbl{font-size:7.6pt;font-weight:700;letter-spacing:.1em;color:var(--ink-45);
+  display:block;margin-bottom:3pt}
+.band3 .gap{background:repeating-linear-gradient(135deg,#fff,#fff 4pt,#F7F8F9 4pt,#F7F8F9 8pt)}
+.band3 .gap .yen{color:var(--ink-45)}
+.band3 .ours{background:#F4FBFB;border-color:var(--ai)}
+td.neg{color:#C0392B;font-weight:800}
+/* 5列は狭いので、社名が折り返さないよう幅を決め打ちする */
+table.w5{table-layout:fixed}
+table.w5 col.c1{width:25%} table.w5 col.c2{width:10%} table.w5 col.c3{width:17%}
+table.w5 col.c4{width:28%} table.w5 col.c5{width:20%}
+table.w5 td:first-child{font-size:8.8pt;line-height:1.45}
+table.w6{table-layout:fixed}
+table.w6 col.k1{width:30%} table.w6 col.k2{width:10%} table.w6 col.k3{width:16%} table.w6 col.k4{width:44%}
+td.pos{color:var(--ai-dk);font-weight:800}
+.mini{font-size:7.8pt;color:var(--ink-45);font-weight:400;letter-spacing:0}
+.ord{counter-reset:o;list-style:none;margin-top:6pt}
+.ord li{counter-increment:o;position:relative;padding:4pt 0 4pt 24pt;font-size:8.8pt;
+  border-bottom:.6pt solid var(--rule-2);line-height:1.6}
+.ord li:last-child{border-bottom:none}
+.ord li::before{content:counter(o);position:absolute;left:0;top:4.6pt;width:14pt;height:14pt;
+  border-radius:50%;background:var(--ai);color:#fff;font-size:7.8pt;font-weight:800;
+  text-align:center;line-height:14pt}
+.ord li b{display:block}
+.ord li.now::before{background:var(--sun);color:var(--ink)}
+</style></head><body>
+<section class="page">
+<header><div class="ttl"><small>COMPETITIVE PRICING　2026.12</small>競合の料金比較</div>
+<div class="meta"><b>株式会社アベンジャーズ</b>社内資料／1. 市場の構造と全国系7社</div></header>
+
+<h2>１．市場はふたつに割れていて、真ん中が空いている</h2>
+<p class="lead">九州で検索して出てくるのは、ほぼ全部が左の「記帳代行」。全国系のBPOは右で、九州の中小企業には高すぎて検討対象にならない。</p>
+
+<div class="band3">
+  <div><span class="lbl">記帳代行</span><span class="yen">5,000〜30,000円</span>
+    <div class="who">九州・沖縄の事業者がほぼ全員ここ<br>仕訳を入れるだけ。仕訳数で課金</div></div>
+  <div class="gap"><span class="lbl">空白地帯</span><span class="yen">30,000〜100,000円</span>
+    <div class="who">ほぼ誰もいない</div></div>
+  <div><span class="lbl">経理BPO</span><span class="yen">100,000〜600,000円</span>
+    <div class="who">全国系・東京資本<br>経理まるごと。人を貼る</div></div>
+</div>
+<p class="note"><b>アベンジャーズの伴走（29,800〜298,000円）は、この谷をまたいで引かれている。</b>
+狙ってやるなら強い位置だが、いまは下の層と価格で並ぶ帯があり、そこで戦うと負ける。</p>
+
+<h2>２．全国系<span>7社</span></h2>
+<table class="w5">
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+<tr><th>会社・サービス</th><th class="r">初期</th><th class="r">月額</th><th>条件</th><th>出典</th></tr>
+<tr><td><b>メリービズ</b> バーチャル経理アシスタント</td><td class="r num">—</td><td class="r num">150,000円〜</td>
+  <td class="sub">30〜100名で15〜30万</td><td class="sub">比較サイト。公式は個別見積</td></tr>
+<tr><td><b>CASTER BIZ accounting</b></td><td class="r num">—</td><td class="r num">225,000円</td>
+  <td class="sub">20名以下・月30h。50〜100名で22.5〜68万</td><td class="sub">比較サイトの<b>参考額</b></td></tr>
+<tr><td><b>マネーフォワード</b> 経理代行</td><td class="r num">—</td><td class="r num">100,000円〜</td>
+  <td class="sub">5名。25名で20万（税抜）</td><td class="sub">MF公式</td></tr>
+<tr class="hl"><td><b>シゴハヤ経理部</b><span class="tag">AI経理BPO</span></td><td class="r num">300,000円</td><td class="r num">150,000円</td>
+  <td class="sub">1〜10名。〜50名40万／〜100名60万</td><td class="sub">自社サイト</td></tr>
+<tr><td><b>i-STAFF</b>（オンラインアシスタント）</td><td class="r num">—</td><td class="r num">81,000〜114,000円</td>
+  <td class="sub">税別。経理専業ではない</td><td class="sub">比較サイト</td></tr>
+<tr><td><b>TOKIUM</b></td><td class="r num">—</td><td class="r num">200,000〜400,000円</td>
+  <td class="sub">100名規模。処理枚数の従量課金あり</td><td class="sub">比較記事</td></tr>
+<tr class="hl"><td><b>freee AIコンサル</b><span class="tag sun">要注意</span></td><td class="r num">—</td><td class="r num">50,000円〜</td>
+  <td class="sub">最短3か月。プロンプト作成・ガイドライン整備</td><td class="sub">freee公式note</td></tr>
+</table>
+
+<div class="box tealed">
+<h3>ここから読めること</h3>
+<p class="note">
+<b>① AI経理BPOを名乗る会社は、まだ高い。</b>シゴハヤは初期30万＋月15万で1年目210万円。<br>
+<b>② freee本体が月5万円でAIコンサルを始めた。</b>これが一番効く。純正が5万円なら、
+「freee導入支援」という売り方の値段はもう決まってしまった。<br>
+<b>③ 全国系はほぼ全社が個別見積もり。</b>価格を公表しているのはfreeeとMFとシゴハヤくらい。
+<b>出すこと自体が差別化になる。</b></p>
+</div>
+
+<footer><span>社内資料。公表されている金額のみ。比較サイト経由の数字は公式ではない</span><span>1 / 4</span></footer>
+</section>
+<section class="page">
+<header><div class="ttl"><small>COMPETITIVE PRICING　2026.12</small>競合の料金比較</div>
+<div class="meta"><b>株式会社アベンジャーズ</b>社内資料／2. 九州・沖縄10社と自社の位置</div></header>
+
+<h2>３．九州・沖縄<span>10社</span></h2>
+<table class="w6">
+<colgroup><col class="k1"><col class="k2"><col class="k3"><col class="k4"></colgroup>
+<tr><th>会社・事務所</th><th>地域</th><th class="r">月額</th><th>条件</th></tr>
+<tr><td><b>ワンユニ</b></td><td class="sub">福岡</td><td class="r num">4,980円〜</td><td class="sub">仕訳単価制あり（平均仕訳数×80円）</td></tr>
+<tr><td><b>北九州経理代行センター</b></td><td class="sub">北九州</td><td class="r num">5,500円〜</td><td class="sub">記帳代行</td></tr>
+<tr><td><b>RePlus</b></td><td class="sub">福岡</td><td class="r num">6,600円〜</td><td class="sub">全国対応・丸投げ</td></tr>
+<tr><td><b>沖縄・記帳経理代行センター</b></td><td class="sub">沖縄</td><td class="r num">16,500円</td>
+  <td class="sub">100仕訳・税込。200仕訳26,400円／300超は100仕訳ごと+8,800円</td></tr>
+<tr><td><b>事務サポートしまむら</b></td><td class="sub">那覇</td><td class="r num">27,500円〜</td><td class="sub">月次記帳代行</td></tr>
+<tr><td><b>沖縄経理パートナー</b></td><td class="sub">那覇</td><td class="r num">5,000円〜</td><td class="sub">個人事業主・フリーランス向け</td></tr>
+<tr><td><b>有田信行税理士事務所</b></td><td class="sub">宮崎</td><td class="r num">980円〜</td><td class="sub">100仕訳で5,000〜10,000円</td></tr>
+<tr><td>鹿児島の税理士事務所（複数）</td><td class="sub">鹿児島</td><td class="r num">1,650円〜</td><td class="sub">30仕訳。年商1000万未満で5,000円。顧問料別</td></tr>
+<tr class="hl"><td><b>FCCテクノ</b><span class="tag">本命</span></td><td class="sub">福岡</td><td class="r num">非公開</td>
+  <td class="sub">構築期＋運用期の2段階月額。2026-12-01開始</td></tr>
+<tr class="hl"><td><b>合同会社Meme</b><span class="tag gray">税理士向け</span></td><td class="sub">—</td><td class="r num">150,000円</td>
+  <td class="sub">＋初期150万。税理士向けClaude Code実装</td></tr>
+</table>
+
+<div class="cols">
+<div><h3>FCCテクノ</h3><div class="who">本命の競合</div>
+<ul><li>福岡・freee×Claude・九州と中国四国。構成がほぼ同じ</li>
+<li>価格を公開していない</li>
+<li>freee会計・Claude・M365・常時稼働の専用PCは<b>顧客側で用意</b></li>
+<li>→ こちらはツール代込みで総額を出せる。<b>透明さで差がつく</b></li></ul></div>
+<div><h3>合同会社Meme</h3><div class="who">税理士チャネルの競合</div>
+<ul><li>初期150万＋月15万＝1年目330万円</li>
+<li>自社STEP1は初期19.8万＋月9.8万＝<b>1年目137万円</b></li>
+<li>→ <b>Memeの約4割。価格で明確に勝っている</b></li></ul></div>
+</div>
+
+<footer><span>社内資料。公表されている金額のみ。比較サイト経由の数字は公式ではない</span><span>2 / 4</span></footer>
+</section>
+<section class="page compact">
+<header><div class="ttl"><small>COMPETITIVE PRICING　2026.12</small>競合の料金比較</div>
+<div class="meta"><b>株式会社アベンジャーズ</b>社内資料／3. 自社の位置・診断の問題・原価</div></header>
+
+<h2>４．自社はどこにいるか</h2>
+<table>
+<tr><th>規模</th><th class="r">自社・伴走</th><th class="r">自社・フルBPO</th><th class="r">九州の記帳代行</th><th class="r">全国のBPO</th></tr>
+<tr><td>1人</td><td class="r num">29,800</td><td class="r num">48,900</td><td class="r num">5,000〜16,500</td><td class="r num">—</td></tr>
+<tr><td>2〜5人</td><td class="r num">29,800</td><td class="r num">48,900</td><td class="r num">5,000〜27,500</td><td class="r num">100,000 <span class="mini">MF・5名</span></td></tr>
+<tr><td>6〜20人</td><td class="r num">98,000</td><td class="r num">150,000</td><td class="r num">16,500〜27,500</td><td class="r num">150,000 <span class="mini">シゴハヤ・10名</span></td></tr>
+<tr><td>21〜50人</td><td class="r num">148,000</td><td class="r num">250,000</td><td class="r num">26,400〜</td><td class="r num">200,000〜225,000</td></tr>
+<tr><td>51〜100人</td><td class="r num">298,000</td><td class="r num">400,000</td><td class="r num">—</td><td class="r num">400,000〜600,000</td></tr>
+</table>
+<p class="note"><b>21人以上は全国系と互角か安い。1〜5人は記帳代行の5〜6倍。</b>
+1〜5人の層とは、そもそも売っているものが違う（仕訳を入れるか、仕組みを作るか）。
+価格表だけ並べられると不利なので、この層には金額の前に中身の違いを出す必要がある。</p>
+
+<h2>５．いちばん先に直すこと　<span>値上げ以前の問題</span></h2>
+<p class="lead">いまの診断は、既定の3業務（記帳・請求・支払）を選ぶと<b>ほぼ全部の規模で月の収支がマイナス</b>になる。</p>
+<table>
+<tr><th>規模</th><th class="r">浮く額</th><th class="r">ツール代</th><th class="r">伴走の収支</th><th class="r">フルBPOの収支</th></tr>
+<tr><td>1人</td><td class="r num">33,000</td><td class="r num">16,280</td><td class="r num neg">−13,080</td><td class="r num neg">−32,180</td></tr>
+<tr><td>2〜5人</td><td class="r num">60,500</td><td class="r num">18,780</td><td class="r num pos">＋11,920</td><td class="r num neg">−7,180</td></tr>
+<tr><td>6〜20人</td><td class="r num">110,000</td><td class="r num">33,330</td><td class="r num neg">−21,330</td><td class="r num neg">−73,330</td></tr>
+<tr><td>21〜50人</td><td class="r num">198,000</td><td class="r num">126,580</td><td class="r num neg">−76,580</td><td class="r num neg">−178,580</td></tr>
+<tr><td>51〜100人</td><td class="r num">319,000</td><td class="r num">207,330</td><td class="r num neg">−186,330</td><td class="r num neg">−288,330</td></tr>
+</table>
+<p class="note"><b>原因は値段ではなく、ツール代の数え方。</b>
+21〜50人のツール代126,580円の内訳は、Google Workspace 1,600円×35名＝56,000円、Claude 20ドル×席×150円。
+<b>これは経理のために買うものではなく、会社がどのみち払うIT費用。</b>それを「経理を楽にするコスト」として
+全額ぶつけているので収支が沈む。ツール代を収支計算から外して内訳表だけに置けば、
+<b>値段を1円も下げずに</b>6〜20人が＋12,000円、21〜50人が＋50,000円になる。</p>
+
+<h2>６．原価から見て薄いのは2か所だけ</h2>
+<p class="lead">実測16.6時間/社/月を規模でスケールし、人件費3,000円/hで置いた場合。</p>
+<table>
+<tr><th>規模</th><th class="r">自社工数</th><th class="r">原価</th><th class="r">フルBPO月額</th><th class="r">粗利</th><th class="r">率</th></tr>
+<tr><td>1人</td><td class="r num">5.0h</td><td class="r num">14,940</td><td class="r num">48,900</td><td class="r num">33,960</td><td class="r num">69%</td></tr>
+<tr class="hl"><td>2〜5人</td><td class="r num">9.1h</td><td class="r num">27,390</td><td class="r num">48,900</td><td class="r num">21,510</td><td class="r num neg">44%</td></tr>
+<tr><td>6〜20人</td><td class="r num">16.6h</td><td class="r num">49,800</td><td class="r num">150,000</td><td class="r num">100,200</td><td class="r num">67%</td></tr>
+<tr><td>21〜50人</td><td class="r num">29.9h</td><td class="r num">89,640</td><td class="r num">250,000</td><td class="r num">160,360</td><td class="r num">64%</td></tr>
+<tr class="hl"><td>101人〜</td><td class="r num">71.4h</td><td class="r num">214,140</td><td class="r num">400,000</td><td class="r num">185,860</td><td class="r num neg">46%</td></tr>
+</table>
+<p class="note"><b>2〜5人のフルBPO48,900円</b>は9時間使って粗利2万円。1件トラブると消える。
+<b>101人以上の400,000円</b>は51〜100人と同額に置いているため頭打ち。ここは刻むべき。<br>
+逆に<b>1人規模は、値段を下げても黒字にならない</b>。社長の時給は現金化されないので
+「時間が浮く」では売れない層。</p>
+
+<footer><span>社内資料。公表されている金額のみ。比較サイト経由の数字は公式ではない</span><span>3 / 4</span></footer>
+</section>
+
+<section class="page compact">
+<header><div class="ttl"><small>COMPETITIVE PRICING　2026.12</small>競合の料金比較</div>
+<div class="meta"><b>株式会社アベンジャーズ</b>社内資料／4. 触る順番</div></header>
+
+<h2>７．触る順番</h2>
+<ol class="ord">
+<li class="now"><b>ツール代を収支計算から外す</b>値段を変えずに全規模が黒字化。いちばん効く</li>
+<li class="now"><b>1人規模は伴走・フルBPOを出さない</b>赤字の提案を見せない。セルフ（39,800円買い切り）に寄せる</li>
+<li><b>101人以上を刻む</b>51〜100人と同額なのは明らかに取りこぼし</li>
+<li><b>2〜5人のフルBPOを上げる</b>粗利44%は薄い</li>
+<li><b>STEP1の月98,000円の説明を厚くする</b>freee純正5万円との差額の根拠。Claude側の作り込み・事務所の手順書・スタッフへの引き継ぎ</li>
+</ol>
+<p class="note"><b>1と2は値段を変えないので、すぐできる。</b></p>
+
+<div class="box">
+<h3>出典</h3>
+<p class="src">boxil.jp/mag/a3050　|　go.taxita.com/column/accounting129　|　it-trend.jp/accounting_outsourcing/9602/price　|　squarestudio.jp/accounting-outsourcing/caster-biz-accounting　|　biz.moneyforward.com/campaign/keiri_bpo　|　ai-revolution.co.jp/services/ai-employee　|　note.freee.co.jp/n/n7567f76c501a　|　aipicks.jp/mag/accounting-finance-ai-tools-2026　|　one-uni.net　|　replus-keiri.com　|　biz.moneyforward.com/accounting/basic/83900　|　okinawa-keiri-partner.com　|　ows-shimamura.com　|　xn--mnq381gqlg5nl.jp/okinawa/price　|　kaisyasetsuritsu-miyazaki.com/bookkeeping/accounting-fee　|　biz.moneyforward.com/accounting/basic/83883　|　news.dellows.jp/1358034　|　zaikei.co.jp/releases/3734287</p>
+</div>
+
+<footer><span>社内資料。公表されている金額のみ。比較サイト経由の数字は公式ではない</span><span>4 / 4</span></footer>
+</section>
+</body></html>
