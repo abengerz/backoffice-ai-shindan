@@ -81,7 +81,37 @@ nav.main a:hover{color:var(--ai)}
 .fact span small{display:block;font-size:11px;color:var(--ink-40);margin-top:2px;letter-spacing:.02em}
 
 /* sections */
-section.band{padding:78px 0}
+section/* ===== AI BPOとは（診断サイトと同じ図。先生の領域との境目を足してある） ===== */
+.bx-lead{font-size:15px;line-height:1.95;color:var(--ink-70);margin:14px 0 30px;max-width:760px}
+.bx-lead b{color:var(--ink)}
+.bx-flow{display:block;margin:0 0 14px}
+.bx-row{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:15px 18px;margin:0 0 10px}
+.bx-row.bx-now{background:var(--ice);border-color:transparent}
+.bx-ttl{font-weight:800;font-size:13.5px;line-height:1.5}
+.bx-ttl small{display:block;font-size:11px;font-weight:600;color:var(--ink-40);margin-top:3px;letter-spacing:.04em}
+.bx-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.bx-step{border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.5}
+.bx-step i{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.1em;margin:0 0 3px}
+.bx-step.bx-h{background:rgba(35,39,47,.07)}
+.bx-step.bx-h i{color:var(--ink-40)}
+.bx-step.bx-a{background:rgba(48,168,176,.14)}
+.bx-step.bx-a i{color:var(--ai-2)}
+.bx-line{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;
+  border:1.5px dashed rgba(48,168,176,.5);border-radius:14px;padding:16px 18px;margin:0 0 24px}
+.bx-line .bx-ttl{color:var(--ai-2)}
+.bx-line p{margin:0;font-size:13px;line-height:1.85;color:var(--ink-70)}
+.bx-line p b{color:var(--ink)}
+.bx-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bx-pt{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:17px 19px}
+.bx-pt b{display:block;font-size:14px;font-weight:800;margin:0 0 6px}
+.bx-pt span{display:block;font-size:12.5px;line-height:1.8;color:var(--ink-55)}
+@media(max-width:860px){
+  .bx-row,.bx-line{grid-template-columns:1fr;gap:11px}
+  .bx-steps{grid-template-columns:repeat(2,1fr)}
+  .bx-pts{grid-template-columns:1fr}
+}
+.band{padding:78px 0}
 section.band.alt{background:var(--paper-2);border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
 .sec-h{margin:0 0 10px}
 .sec-h .lab{font-family:var(--serif);font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--ai);display:block;margin-bottom:10px}
@@ -202,7 +232,7 @@ footer.site a:hover{color:var(--ai)}
 <header class="site"><div class="wrap">
   <a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="5.5" height="22" rx="1.8" fill="#23272F"/><rect x="9.5" y="12" width="5.5" height="16" rx="1.8" fill="#23272F" opacity=".5"/><rect x="17" y="18" width="5.5" height="10" rx="1.8" fill="#30A8B0"/><rect x="24.5" y="23" width="5.5" height="5" rx="1.8" fill="#30A8B0" opacity=".45"/></svg><span><b>AIパートナープラン</b><small>AVENGERZ ／ 税理士事務所むけ</small></span></a>
   <nav class="main">
-    <a href="#steps">2段構え</a><a href="#step1">STEP1</a><a href="#step2">STEP2</a><a href="#sim">試算</a><a href="#faq">よくある質問</a>
+    <a href="#bpo">AI BPOとは</a><a href="#steps">2段構え</a><a href="#step1">STEP1</a><a href="#step2">STEP2</a><a href="#sim">試算</a><a href="#faq">よくある質問</a>
     <a class="btn teal" href="#contact">資料をもらう</a>
   </nav>
 </div></header>
@@ -246,7 +276,44 @@ footer.site a:hover{color:var(--ai)}
   </div>
 </div></section>
 
-<section class="band alt" id="steps"><div class="wrap">
+<section class="band alt" id="bpo"><div class="wrap">
+  <div class="sec-h"><span class="lab">WHAT IS AI BPO</span><h2>AI BPOとは？</h2></div>
+  <p class="bx-lead">
+    BPOは、経理や労務といった事務を、まるごと外に出すことです。そこにAIを入れて、
+    <b>人がやる部分を「確認と判断」だけに寄せた</b>のが、わたしたちのAI BPOです。
+    下は、顧問先の月次をだれがやるかを並べたものです。
+  </p>
+
+  <div class="bx-flow">
+    <div class="bx-row bx-now">
+      <div class="bx-ttl">いまの顧問先<small>社内でやっている</small></div>
+      <div class="bx-steps"><div class="bx-step bx-h"><i>人</i>証憑を集める</div><div class="bx-step bx-h"><i>人</i>入力する</div><div class="bx-step bx-h"><i>人</i>通帳と照合する</div><div class="bx-step bx-h"><i>人</i>ズレを見つける</div><div class="bx-step bx-h"><i>人</i>試算表にまとめる</div></div>
+    </div>
+    <div class="bx-row">
+      <div class="bx-ttl">ふつうの記帳代行<small>外の人がやる</small></div>
+      <div class="bx-steps"><div class="bx-step bx-h"><i>外の人</i>証憑を集める</div><div class="bx-step bx-h"><i>外の人</i>入力する</div><div class="bx-step bx-h"><i>外の人</i>通帳と照合する</div><div class="bx-step bx-h"><i>外の人</i>ズレを見つける</div><div class="bx-step bx-h"><i>外の人</i>試算表にまとめる</div></div>
+    </div>
+    <div class="bx-row">
+      <div class="bx-ttl">AI BPO<small>わたしたち</small></div>
+      <div class="bx-steps"><div class="bx-step bx-a"><i>AI</i>証憑を集める</div><div class="bx-step bx-a"><i>AI</i>入力する</div><div class="bx-step bx-a"><i>AI</i>通帳と照合する</div><div class="bx-step bx-h"><i>人</i>ズレを見つける</div><div class="bx-step bx-h"><i>人</i>試算表にまとめる</div></div>
+    </div>
+  </div>
+
+  <div class="bx-line">
+    <div class="bx-ttl">ここから先は<small>先生の領域</small></div>
+    <p>試算表ができたあとの<b>税務判断・申告・税務相談・立会い</b>には、いっさい触れません。
+       <b>顧問先との契約も先生のまま</b>です。わたしたちは記帳の手前までを引き受ける下請けで、
+       顧問先の前にアベンジャーズの名前を出さないこともできます。</p>
+  </div>
+
+  <div class="bx-pts">
+    <div class="bx-pt"><b>資料の催促が減る</b><span>証憑の回収と入力をAI側に寄せるので、「まだ領収書が届かない」で月次が止まる回数が減ります。</span></div>
+    <div class="bx-pt"><b>試算表が前倒しになる</b><span>締まるのが早くなるぶん、巡回と打ち合わせを前の日程に動かせます。数字の鮮度が上がります。</span></div>
+    <div class="bx-pt"><b>先生の仕事は減りません</b><span>減るのは記帳の手間だけです。申告・税務相談・税務判断は、これまでどおり先生のものです。</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
   <div class="sec-h"><span class="lab">HOW IT WORKS</span><h2>2段構えで進めます。</h2></div>
   <p class="sec-lead">
     順番が大事です。自分の事務所で使っていないものを顧問先にすすめても、話が続きません。
@@ -269,7 +336,7 @@ footer.site a:hover{color:var(--ai)}
   </div>
 </div></section>
 
-<section class="band" id="step1"><div class="wrap narrow">
+<section class="band alt" id="step1"><div class="wrap narrow">
   <div class="sec-h"><span class="lab">STEP 1</span><h2>事務所のなかにAIを入れる</h2></div>
   <p class="sec-lead">
     先生とスタッフは会計のプロなので、実務の巻き取りは要りません。<b>設計と仕組みだけをお渡しして、12か月で自走していただきます。</b>
@@ -317,7 +384,7 @@ footer.site a:hover{color:var(--ai)}
   <p class="disc">表示はすべて税別です。初期費用の198,000円は定額です。月額は顧問先の件数で変わります。事務所の規模が10名を超える場合は、研修の回数ぶんも加わります。</p>
 </div></section>
 
-<section class="band alt" id="step2"><div class="wrap">
+<section class="band" id="step2"><div class="wrap">
   <div class="sec-h"><span class="lab">STEP 2</span><h2>顧問先に広げる</h2></div>
   <p class="sec-lead">
     2つの型があります。<b>手間をかけたくないなら紹介型、収益を取りにいくなら共同提供型。</b>
@@ -366,7 +433,7 @@ footer.site a:hover{color:var(--ai)}
   <p class="disc">「定価」は当社の<a href="../" style="color:var(--ai)">バックオフィスAI診断</a>に表示される金額です（伴走 月98,000円〜、フルBPO 月150,000円〜など、顧問先の規模によって変わります）。紹介型と共同提供型は、顧問先ごとに選べます。</p>
 </div></section>
 
-<section class="band" id="sim"><div class="wrap">
+<section class="band alt" id="sim"><div class="wrap">
   <div class="sec-h"><span class="lab">SIMULATION</span><h2>何社に広げたら、いくらになるか。</h2></div>
   <p class="sec-lead">顧問先の数と、平均的な案件の大きさを動かしてみてください。</p>
 
@@ -406,7 +473,7 @@ footer.site a:hover{color:var(--ai)}
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap narrow">
+<section class="band"><div class="wrap narrow">
   <div class="sec-h"><span class="lab">WHO WE ARE</span><h2>言うだけの会社ではありません。</h2></div>
   <p class="sec-lead">累計300社を超える経理を実務で回しながら、同じ道具を使っています。</p>
   <div class="cards3">
@@ -419,7 +486,7 @@ footer.site a:hover{color:var(--ai)}
   </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap narrow">
+<section class="band alt" id="faq"><div class="wrap narrow">
   <div class="sec-h"><span class="lab">FAQ</span><h2>よくある質問。</h2></div>
   <p class="sec-lead">いちばん多いご心配から並べています。</p>
   <div class="faq">
@@ -438,7 +505,7 @@ footer.site a:hover{color:var(--ai)}
   </div>
 </div></section>
 
-<section class="band alt" id="contact"><div class="wrap narrow">
+<section class="band" id="contact"><div class="wrap narrow">
   <div class="cta">
     <h3>まず、<em>事務所の状況をうかがう</em>ところから。</h3>
     <p>
