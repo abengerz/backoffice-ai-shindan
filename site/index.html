@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九州・沖縄のバックオフィスAI診断｜8問2分・登録不要｜AVENGERZ</title>
+<meta name="description" content="8つの質問に答えると、いまのAI活用度が100点満点のスコアで分かります。九州・沖縄の事業者向け。freee・Claude・Notionでの構成案、月額、削減できる時間と金額、使える補助金までその場で表示。登録不要。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 九州バックオフィスAI診断 — 補助金ナビ / avengerz-japan.com と同じトークン */
+:root{
+  --paper:#FAFAFA; --paper-2:#FFFFFF; --ice:#EEF1F4;
+  --ink:#23272F; --ink-70:rgba(35,39,47,.72); --ink-55:rgba(35,39,47,.55); --ink-40:rgba(35,39,47,.40);
+  --rule:rgba(35,39,47,.10); --rule-2:rgba(35,39,47,.055);
+  --ai:#30A8B0; --ai-2:#28939A; --sky:#8ED6DA; --umi:#0A72EF; --sun:#F4C542; --violet:#7B3FF2; --alert:#E2563B;
+  --max:1180px;
+  --serif:"Outfit","Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif;
+  --sans:"Noto Sans JP",-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;
+  --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:28px;
+  --sh:0 1px 2px rgba(35,39,47,.04); --sh-up:0 14px 36px rgba(35,39,47,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.narrow{max-width:860px}
+
+/* header */
+.topbar{background:var(--paper);color:var(--ink-40);font-size:12px;letter-spacing:.04em;border-bottom:1px solid var(--rule-2)}
+.topbar .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:36px;flex-wrap:wrap}
+.topbar nav{display:flex;gap:16px;flex-wrap:wrap}
+.topbar a:hover{color:var(--ai)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule-2)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{width:30px;height:30px;flex:none;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:15px}
+.brand b{font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.brand small{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--ink-40);font-weight:600;margin-top:5px}
+nav.main{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500;white-space:nowrap}
+nav.main a:hover{color:var(--ai)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:14px;padding:13px 26px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;transition:.2s var(--ease);letter-spacing:.02em;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:#000;border-color:#000;transform:translateY(-1px);box-shadow:0 8px 22px rgba(35,39,47,.18)}
+.btn.ghost{background:var(--paper-2);color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{background:var(--paper-2);border-color:var(--ink);box-shadow:var(--sh-up)}
+.btn.teal{background:var(--ai);border-color:var(--ai)}
+.btn.teal:hover{background:var(--ai-2);border-color:var(--ai-2)}
+.btn.sm{padding:10px 20px;font-size:13px}
+.btn.lg{padding:17px 36px;font-size:16px}
+.btn[disabled]{opacity:.3;pointer-events:none}
+
+/* hero */
+.hero{padding:74px 0 10px;position:relative;overflow:hidden}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ai);border:1px solid rgba(48,168,176,.3);background:rgba(48,168,176,.07);padding:6px 15px;border-radius:999px}
+.hero-t{font-family:var(--serif);font-weight:800;font-size:clamp(30px,5.1vw,54px);line-height:1.28;letter-spacing:.01em;margin:22px 0 0}
+.hero-t em{font-style:normal;color:var(--ai)}
+.hero-sub{color:var(--ink-70);font-size:16px;max-width:700px;margin:20px 0 0}
+.startcard{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-xl);box-shadow:var(--sh-up);padding:30px 32px;margin:34px 0 0;max-width:720px}
+.startcard .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-55);background:var(--ice);border-radius:999px;padding:5px 13px}
+.hero-fine{color:var(--ink-40);font-size:12.5px;margin-top:14px}
+.hero-offerline{display:inline-flex;align-items:center;gap:14px;background:var(--paper-2);border:1px solid var(--rule);border-radius:999px;padding:9px 9px 9px 20px;margin-top:26px;box-shadow:var(--sh);font-size:13.5px;font-weight:600}
+.hero-offerline .lab{color:var(--ai);font-weight:800;font-size:12px;letter-spacing:.06em}
+
+/* pain chips */
+.pains{padding:46px 0 70px}
+.pains h2{font-family:var(--serif);font-size:19px;letter-spacing:.03em;margin:0 0 6px}
+.pains p.lead{color:var(--ink-55);font-size:13.5px;margin:0 0 20px}
+.chipwrap{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--rule);background:var(--paper-2);border-radius:999px;padding:9px 17px;font-size:13.5px;cursor:pointer;transition:.18s var(--ease);font-family:var(--sans);color:var(--ink-70);text-align:left}
+.chip:hover{border-color:var(--ai);color:var(--ai);box-shadow:var(--sh-up);transform:translateY(-1px)}
+
+/* quiz */
+#quiz{display:none;padding:40px 0 90px}
+.qbar{height:3px;background:var(--rule-2);border-radius:999px;overflow:hidden;margin-bottom:34px}
+.qbar i{display:block;height:100%;background:var(--ai);width:0;transition:width .35s var(--ease)}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.qnum{font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ai)}
+.qcount{font-size:12px;color:var(--ink-40);font-weight:600}
+.qtitle{font-family:var(--serif);font-weight:800;font-size:clamp(21px,3.2vw,29px);line-height:1.45;margin:0 0 6px}
+.qnote{color:var(--ink-55);font-size:13.5px;margin:0 0 26px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.opt{border:1px solid var(--rule);background:var(--paper-2);border-radius:var(--r-m);padding:16px 20px;font-size:14.5px;cursor:pointer;transition:.16s var(--ease);text-align:left;font-family:var(--sans);line-height:1.6;color:var(--ink);display:flex;align-items:center;gap:12px}
+.opt:hover{border-color:var(--ai);box-shadow:var(--sh-up)}
+.opt.on{border-color:var(--ai);background:rgba(48,168,176,.06);box-shadow:inset 0 0 0 1px var(--ai)}
+.opt .box{width:18px;height:18px;border:1.5px solid var(--rule);border-radius:5px;flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.opt.on .box{background:var(--ai);border-color:var(--ai)}
+.opt small{display:block;color:var(--ink-40);font-size:12px;margin-top:2px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:14px;flex-wrap:wrap}
+.back{background:none;border:none;color:var(--ink-40);font-size:13px;cursor:pointer;font-family:var(--sans);padding:8px 0}
+.back:hover{color:var(--ink)}
+
+/* result */
+#result{display:none;padding:24px 0 100px}
+.sec{margin-top:40px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.sec-h b{font-family:var(--serif);font-size:19px;letter-spacing:.03em;font-weight:800}
+.sec-h span{font-size:12px;color:var(--ink-40);font-weight:600;letter-spacing:.06em}
+.card{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-l);padding:28px 30px;box-shadow:var(--sh)}
+.card+.card{margin-top:14px}
+
+/* score */
+.scorewrap{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.sdial{text-align:center}
+.sdial .ring{position:relative;width:200px;height:200px;margin:0 auto}
+.sdial .ring svg{transform:rotate(-90deg)}
+.sdial .val{position:absolute;inset:0;display:grid;place-content:center;gap:0}
+.sdial .val b{font-family:var(--serif);font-size:54px;font-weight:800;line-height:1}
+.sdial .val small{font-size:11px;color:var(--ink-40);letter-spacing:.1em;font-weight:700}
+.rank{display:inline-flex;align-items:center;gap:9px;margin-top:14px;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:7px 18px;background:var(--ice);color:var(--ink)}
+.axes{display:grid;gap:13px}
+.ax{display:grid;grid-template-columns:150px 1fr 46px;gap:14px;align-items:center;font-size:13.5px}
+.ax .t{color:var(--ink-70);font-weight:600}
+.ax .b{height:7px;background:var(--rule-2);border-radius:999px;overflow:hidden}
+.ax .b i{display:block;height:100%;border-radius:999px;background:var(--ai);width:0;transition:width .8s var(--ease)}
+.ax .n{text-align:right;font-family:var(--serif);font-weight:700;color:var(--ink-55);font-size:13px}
+.verdict{font-size:15px;line-height:1.9;color:var(--ink-70);margin:22px 0 0;padding-top:20px;border-top:1px solid var(--rule-2)}
+.verdict b{color:var(--ink)}
+
+/* loss */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-l);overflow:hidden}
+.kpi{background:var(--paper-2);padding:24px 26px}
+.kpi .l{font-size:12px;color:var(--ink-55);font-weight:600;letter-spacing:.04em}
+.kpi .v{font-family:var(--serif);font-size:34px;font-weight:800;line-height:1.25;margin-top:6px;letter-spacing:.01em}
+.kpi .v u{text-decoration:none;font-size:16px;font-weight:700;color:var(--ink-55);margin-left:3px}
+.kpi.hl{background:#23272F;color:#fff}
+.kpi.hl .l{color:rgba(255,255,255,.55)}
+.kpi.hl .v u{color:rgba(255,255,255,.6)}
+.kpi.hl .v{color:var(--sky)}
+.slider{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-55)}
+.slider input[type=range]{flex:1;min-width:200px;accent-color:var(--ai)}
+.slider b{font-family:var(--serif);color:var(--ink);font-size:15px}
+
+/* map */
+.maprow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule-2);font-size:14.5px}
+.maprow:last-child{border-bottom:none}
+.dot{width:9px;height:9px;border-radius:999px;display:inline-block;margin-right:9px;vertical-align:1px}
+.g1{background:var(--ai)}.g2{background:var(--sun)}.g3{background:var(--alert)}
+.maprow .how{color:var(--ink-55);font-size:12.5px;text-align:right;max-width:430px}
+.maprow .hrs{font-family:var(--serif);font-weight:700;font-size:13px;color:var(--ink-40);white-space:nowrap;min-width:94px;text-align:right}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-55);margin-bottom:14px}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sbox{border:1px solid var(--rule);border-radius:var(--r-m);padding:20px 22px;background:var(--paper-2)}
+.sbox .nm{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:.02em}
+.sbox .ro{font-size:12px;color:var(--ai);font-weight:700;letter-spacing:.06em;margin-top:3px}
+.sbox ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--ink-70);line-height:1.85}
+.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-55);margin:0 0 18px;padding:14px 18px;background:var(--ice);border-radius:var(--r-m)}
+.flow b{color:var(--ink);font-family:var(--serif);font-weight:700}
+
+/* table */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11.5px;letter-spacing:.08em;color:var(--ink-40);font-weight:700;padding:0 0 10px;border-bottom:1px solid var(--rule)}
+table.t td{padding:13px 0;border-bottom:1px solid var(--rule-2);vertical-align:middle}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr:last-child td{border-bottom:none}
+table.t tfoot td{border-top:1px solid var(--ink);border-bottom:none;font-weight:800;font-family:var(--serif);font-size:16px;padding-top:14px}
+input.price{width:104px;text-align:right;font-family:var(--serif);font-weight:700;font-size:14px;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:6px 10px;color:var(--ink)}
+input.price:focus{outline:none;border-color:var(--ai)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.plan{border:1px solid var(--rule);border-radius:var(--r-l);padding:26px 26px 28px;background:var(--paper-2);position:relative;display:flex;flex-direction:column}
+.plan ul{flex:1}
+.plan .pr b{white-space:nowrap}
+.plan.rec{border-color:var(--ink);box-shadow:var(--sh-up)}
+.plan .badge{position:absolute;top:-11px;left:24px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:4px 14px}
+.plan h4{font-family:var(--serif);font-size:18px;margin:0 0 4px;letter-spacing:.02em}
+.plan .for{font-size:12px;color:var(--ai);font-weight:700;margin-bottom:14px}
+.plan ul{margin:0 0 18px;padding-left:17px;font-size:13px;color:var(--ink-70);line-height:1.9}
+.plan .pr{border-top:1px solid var(--rule-2);padding-top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-55)}
+.plan .pr b{font-family:var(--serif);font-size:15px;color:var(--ink-40);font-weight:700}
+.tbd{color:var(--ink-40);font-style:normal;letter-spacing:.04em}
+
+/* subsidy / cta */
+.sub-card{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.cta{background:#23272F;color:#fff;border-radius:var(--r-xl);padding:46px 46px 44px;margin-top:44px}
+.cta h3{font-family:var(--serif);font-size:clamp(21px,3.4vw,30px);margin:0 0 12px;line-height:1.4}
+.cta h3 em{font-style:normal;color:var(--sky)}
+.cta p{color:rgba(255,255,255,.7);font-size:14.5px;margin:0 0 26px;max-width:620px}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.cta .btn.ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.cta .fine{color:rgba(255,255,255,.4);font-size:12px;margin-top:18px}
+.ctarow{display:flex;gap:12px;flex-wrap:wrap}
+/* 申し込みフォーム */
+.leadform{margin-top:30px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);position:relative}
+.lf-note{color:rgba(255,255,255,.6);font-size:13px;margin-bottom:22px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+@media(max-width:700px){.lf-grid{grid-template-columns:1fr}}
+.leadform label{display:block;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.04em;margin-bottom:7px}
+.leadform label i{font-style:normal;font-size:10.5px;color:var(--sky);border:1px solid rgba(142,214,218,.4);border-radius:4px;padding:1px 6px;margin-left:6px;letter-spacing:.06em}
+.leadform input,.leadform select,.leadform textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#fff;font-family:var(--sans);font-size:14.5px;padding:12px 14px;transition:.16s var(--ease)}
+.leadform textarea{resize:vertical;line-height:1.7}
+.leadform input:focus,.leadform select:focus,.leadform textarea:focus{outline:none;border-color:var(--sky);background:rgba(255,255,255,.11)}
+.leadform input::placeholder,.leadform textarea::placeholder{color:rgba(255,255,255,.3)}
+.leadform select option{background:#23272F;color:#fff}
+.lf-full{margin-top:16px}
+.leadform button[type=submit]{margin-top:24px}
+.lf-err{color:#FFB4A2;font-size:13px;margin:14px 0 0}
+.lf-fine{color:rgba(255,255,255,.4);font-size:12px;margin:16px 0 0;line-height:1.75}
+.lf-done{margin-top:28px;padding:22px 24px;background:rgba(142,214,218,.12);border:1px solid rgba(142,214,218,.35);border-radius:var(--r-l);font-size:14px;color:rgba(255,255,255,.85);line-height:1.8}
+.lf-done b{display:block;font-family:var(--serif);font-size:17px;color:var(--sky);margin-bottom:6px}
+
+details.assump{margin-top:34px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--paper-2)}
+details.assump summary{cursor:pointer;padding:16px 22px;font-size:13.5px;font-weight:700;color:var(--ink-70);list-style:none}
+details.assump summary::-webkit-details-marker{display:none}
+details.assump summary::before{content:"＋ ";color:var(--ai)}
+details.assump[open] summary::before{content:"− "}
+details.assump .in{padding:0 22px 22px;font-size:13px;color:var(--ink-55);line-height:1.95}
+details.assump code{background:var(--ice);padding:2px 7px;border-radius:6px;font-size:12px}
+
+.note{font-size:12px;color:var(--ink-40);margin-top:12px;line-height:1.8}
+footer.site{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--ink-40);font-size:12.5px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer.site a:hover{color:var(--ai)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding:11px 0;display:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bar .txt{font-size:13px;font-weight:700}
+.bar .txt small{display:block;font-weight:500;color:var(--ink-40);font-size:11.5px}
+
+@media(max-width:900px){
+  .scorewrap{grid-template-columns:1fr;gap:26px}
+  .ax{grid-template-columns:110px 1fr 42px;font-size:13px}
+  .maprow{grid-template-columns:1fr;gap:4px}
+  .maprow .how,.maprow .hrs{text-align:left;max-width:none}
+  nav.main{display:none}
+  .card{padding:22px 20px}
+  .cta{padding:32px 26px}
+}
+</style>
+</head><body>
+
+<div class="topbar"><div class="wrap">
+  <span>九州・沖縄の事業者むけ　バックオフィスAI化の無料診断</span>
+  <nav><a href="/zeirishi/">税理士事務所の方へ</a><a href="https://hojokin.avengerz-japan.com/">九州補助金ナビ</a><a href="https://avengerz-japan.com/">運営会社</a></nav>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">
+    <span class="mark">A</span>
+    <span><b>バックオフィスAI診断</b><small>AVENGERZ ／ 九州・沖縄</small></span>
+  </a>
+  <nav class="main">
+    <a href="#how">診断でわかること</a>
+    <a href="https://hojokin.avengerz-japan.com/">補助金をさがす</a>
+    <a href="#consult">無料相談</a>
+  </nav>
+  <a class="btn sm" href="#" onclick="start();return false">診断をはじめる</a>
+</div></header>
+
+<!-- ============ TOP ============ -->
+<main id="top">
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">８問・２分・登録不要</span>
+  <h1 class="hero-t">うちの事務仕事、<br><em>AIでどこまで減らせるのか。</em></h1>
+  <p class="hero-sub">業種とエリアと「困っていること」に答えるだけ。いまのAI活用度を100点満点で出して、freee・Claude・Notionでどう組めばいいか、月いくらかかって何時間減るか、使える補助金まで、その場で表示します。</p>
+
+  <div class="startcard">
+    <div class="meta"><span class="tag">所要 約2分</span><span class="tag">全8問・選ぶだけ</span><span class="tag">メールアドレス不要</span><span class="tag">九州・沖縄8県</span></div>
+    <a class="btn lg" href="#" onclick="start();return false" style="width:100%">診断をはじめる　→</a>
+    <p class="hero-fine">答えた内容はこの端末の中だけで計算します。サーバーには送りません。</p>
+  </div>
+
+  <div class="hero-offerline">
+    <span class="lab">導入支援</span>
+    <span>初回相談0円・構成図まで無料</span>
+    <a class="btn sm" href="#consult">くわしく</a>
+  </div>
+</div></section>
+
+<section class="pains" id="how"><div class="wrap">
+  <h2>こういう状態から始める人が多いです</h2>
+  <p class="lead">近いものを押すと、その悩みを選んだ状態で診断が始まります。</p>
+  <div class="chipwrap" id="chips"></div>
+</div></section>
+</main>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz"><div class="wrap narrow">
+  <div class="qbar"><i id="bar"></i></div>
+  <div class="qhead"><span class="qnum" id="qnum">QUESTION 1</span><span class="qcount" id="qcount">1 / 8</span></div>
+  <h2 class="qtitle" id="qtitle"></h2>
+  <p class="qnote" id="qnote"></p>
+  <div class="opts" id="opts"></div>
+  <div class="qfoot">
+    <button class="back" id="back" onclick="prev()">← 前の質問にもどる</button>
+    <button class="btn" id="next" onclick="next()">つぎへ　→</button>
+  </div>
+</div></section>
+
+<!-- ============ RESULT ============ -->
+<section id="result"><div class="wrap">
+
+  <div class="sec" style="margin-top:18px">
+    <div class="sec-h"><b>診断結果</b><span id="profile"></span></div>
+    <div class="card">
+      <div class="scorewrap">
+        <div class="sdial">
+          <div class="ring">
+            <svg width="200" height="200" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(35,39,47,.07)" stroke-width="14"/>
+              <circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="#30A8B0" stroke-width="14" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540" style="transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)"/>
+            </svg>
+            <div class="val"><b id="score">0</b><small>/ 100 点</small></div>
+          </div>
+          <div class="rank" id="rank">—</div>
+        </div>
+        <div class="axes" id="axes"></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>いま、事務にかかっている時間とお金</b><span>概算</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">バックオフィスの作業時間</div><div class="v" id="k1">0<u>時間/月</u></div></div>
+      <div class="kpi"><div class="l">AIとSaaSを入れたあと</div><div class="v" id="k2">0<u>時間/月</u></div></div>
+      <div class="kpi hl"><div class="l">空く時間を人件費に換算すると</div><div class="v" id="k3">0<u>万円/年</u></div></div>
+    </div>
+    <div class="slider">
+      <span>時間単価</span>
+      <input type="range" id="wage" min="1500" max="6000" step="100" value="2500" oninput="calc()">
+      <b id="wagev">2,500円</b>
+      <span style="color:var(--ink-40)">（社会保険料込みの実質時給。動かすと下の金額もすべて変わります）</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>どこをAIに渡せて、どこは人が残るか</b><span>選んだ業務のみ</span></div>
+    <div class="card">
+      <div class="legend">
+        <span><i class="dot g1"></i>ほぼ自動にできる</span>
+        <span><i class="dot g2"></i>AIが作って人が承認</span>
+        <span><i class="dot g3"></i>人が残る（渡さない方がいい）</span>
+      </div>
+      <div id="map"></div>
+      <p class="note">「全部AIになります」とは書きません。赤は渡さない方がいい仕事です。判断と責任は人に残ります。</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>おすすめの構成</b><span id="stackfor"></span></div>
+    <div class="flow" id="flow"></div>
+    <div class="stack" id="stack"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>月にかかるツール代</b><span>年払い・税別／金額は編集できます</span></div>
+    <div class="card">
+      <table class="t"><thead><tr><th>ツール</th><th>プラン・席数</th><th class="r">月額（税別）</th></tr></thead>
+        <tbody id="pricerows"></tbody>
+        <tfoot><tr><td>合計</td><td style="color:var(--ink-55);font-size:13px;font-weight:500" id="peryear"></td><td class="r" id="pricesum">—</td></tr></tfoot>
+      </table>
+      <div id="netline" style="margin-top:18px;padding:16px 20px;background:var(--ice);border-radius:var(--r-m);font-size:14.5px;line-height:1.8"></div>
+      <p class="note">
+        2026年12月13日に各社の公式ページで確認した金額です。すべて<b>年払いの月額換算・税別</b>。月払いにすると高くなります（Claude Teamは$25/席、freee会計スタンダードは11,980円）。<br>
+        Claudeは公式に円建ての料金表示がないため、<b>1ドル150円の概算</b>で計上しています。為替で前後します。<br>
+        出典：<a href="https://www.freee.co.jp/pricing/" target="_blank" rel="noopener" style="color:var(--ai)">freee料金一覧</a>／<a href="https://www.freee.co.jp/hr/pricing/" target="_blank" rel="noopener" style="color:var(--ai)">freee人事労務</a>／<a href="https://claude.com/pricing" target="_blank" rel="noopener" style="color:var(--ai)">Claude</a>／<a href="https://www.notion.com/ja/pricing" target="_blank" rel="noopener" style="color:var(--ai)">Notion</a>／<a href="https://workspace.google.com/intl/ja/pricing.html" target="_blank" rel="noopener" style="color:var(--ai)">Google Workspace</a>／<a href="https://line-works.com/pricing/" target="_blank" rel="noopener" style="color:var(--ai)">LINE WORKS</a><br>
+        <b>Google Workspace</b>はすでにご契約の会社が多いため、初期値を0円にしています。未導入の場合は表の金額欄に入れてください（Business Standard 1,600円／1名・月）。<b>LINE WORKS</b>は30名まで無料で、31名以上はスタンダード450円／1名・月で計算しています。<br>
+        <span id="pricecaveat"></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>アベンジャーズの導入支援</b><span id="planfor"></span></div>
+    <div class="plans" id="plans"></div>
+    <p class="note">※ すべて税別。「〜」は下限で、いまの帳簿の状態と業務量によって上がります。実際の金額は無料相談で確定します。<br>
+    ※ <b>人材開発支援助成金（事業展開等リスキリング支援コース）は補助率が最大75%</b>。社内研修・仕組みづくりの部分が対象になることがあります。ITツールの導入費はIT導入補助金の対象になる場合があります。詳しくは無料相談か<a href="https://hojokin.avengerz-japan.com/" target="_blank" rel="noopener" style="color:var(--ai)">九州補助金ナビ</a>で。</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><b>使えそうな補助金</b><span id="prefname"></span></div>
+    <div class="card sub-card">
+      <div style="flex:1;min-width:260px">
+        <p style="margin:0 0 10px;font-size:15px;font-weight:700">ITツールの導入費用は、補助金の対象になることがあります。</p>
+        <p style="margin:0;font-size:14px;color:var(--ink-70)" id="subtext"></p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <a class="btn teal" id="sublink" href="https://hojokin.avengerz-japan.com/" target="_blank" rel="noopener">補助金ナビで探す</a>
+        <a class="btn ghost sm" href="https://hojokin.avengerz-japan.com/contact/" target="_blank" rel="noopener">申請も任せる（成果報酬5%〜）</a>
+      </div>
+    </div>
+    <p class="note">補助率・上限額・公募期間は年度と自治体で変わります。金額はここでは出さず、九州補助金ナビの最新データで確認してください。</p>
+  </div>
+
+  <div id="zeirishiNote" hidden style="margin-top:34px;padding:20px 24px;background:rgba(48,168,176,.07);border:1px solid rgba(48,168,176,.28);border-radius:var(--r-l);font-size:14px;line-height:1.8">
+    <b style="font-family:var(--serif);font-size:16px;display:block;margin-bottom:5px">税理士事務所の方へ</b>
+    所内のAI化と、顧問先への展開をセットにした専用のプランがあります。顧問先の契約は先生のまま、税務には触りません。
+    <a href="/zeirishi/" style="color:var(--ai);font-weight:700">くわしく見る →</a>
+  </div>
+
+  <div class="cta" id="consult">
+    <h3>この構成のまま、<em>うちでやるといくらか</em>を出します。</h3>
+    <p>30分のオンライン相談です。この診断結果を画面で見ながら、どこから手を付けるか、補助金は何が使えるか、アベンジャーズが入るならいくらかをその場でお伝えします。売り込みはしません。</p>
+    <div class="ctarow">
+      <button class="btn teal lg" id="consultBtn" onclick="openForm()">無料相談を申し込む　→</button>
+      <button class="btn ghost" onclick="share()">結果をURLで保存する</button>
+      <button class="btn ghost" onclick="window.print()">PDFで保存する</button>
+    </div>
+
+    <form class="leadform" id="leadform" method="post" accept-charset="UTF-8" hidden>
+      <div class="lf-note">診断結果（業種・エリア・人数・スコア・おすすめプラン）は自動で一緒に送られます。入力は5つだけです。</div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label>この欄は入力しないでください<input id="hp" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="lf-grid">
+        <div><label>会社名・屋号 <i>必須</i></label><input id="f_co" required placeholder="株式会社◯◯"></div>
+        <div><label>お名前 <i>必須</i></label><input id="f_nm" required placeholder="山田 太郎"></div>
+        <div><label>メールアドレス <i>必須</i></label><input id="f_ml" type="email" required placeholder="you@example.com"></div>
+        <div><label>電話番号</label><input id="f_tl" type="tel" placeholder="090-0000-0000"></div>
+        <div><label>市区町村</label><input id="f_ct" placeholder="那覇市"></div>
+        <div><label>いつごろ始めたいか</label>
+          <select id="f_wh"><option value="">指定しない</option><option>すぐにでも</option><option>3か月以内</option><option>半年以内</option><option>1年以内</option><option>未定</option></select></div>
+      </div>
+      <div class="lf-full"><label>いちばん困っていること（任意）</label>
+        <textarea id="f_msg" rows="3" placeholder="経理が1人しかいなくて、辞められたら止まります。"></textarea></div>
+      <button class="btn teal lg" type="submit" id="leadsend">この内容で申し込む</button>
+      <p class="lf-err" id="leaderr" hidden></p>
+      <p class="lf-fine">
+        いただいた内容は、ご相談への回答とご案内にのみ使用します。1〜2営業日以内にご返信します。<br>
+        診断結果もあわせて送信されるため、当日は数字を見ながらお話しできます。
+      </p>
+    </form>
+
+    <div class="lf-done" id="leaddone" hidden>
+      <b>お申し込みを受け付けました。</b>
+      1〜2営業日以内に、ご記入のメールアドレスへご連絡します。診断結果もこちらに届いていますので、当日は数字を見ながらお話しできます。
+    </div>
+  </div>
+
+  <details class="assump">
+    <summary>この試算の前提（計算式をすべて公開しています）</summary>
+    <div class="in">
+      <p>この診断は、次の式で計算しています。業種・従業員数ごとの基準時間は、アベンジャーズが請け負っている経理代行・労務代行の実作業時間をもとにした概算です。</p>
+      <p>
+        <code>現状の作業時間 = Σ（業務ごとの基準時間 × 業種係数 × 従業員数係数）</code><br>
+        <code>導入後の作業時間 = Σ（業務ごとの作業時間 × (1 − 削減率)）</code><br>
+        <code>削減率 = 緑0.65 / 黄0.40 / 赤0.00</code><br>
+        <code>年間の削減額 =（現状 − 導入後）× 時間単価 × 12</code><br>
+        <code>スコア = 5つの軸 × 各20点（数字の見える化／AIの使い方／仕組み化／手作業の残り／時間の使い方）</code>
+      </p>
+      <p><b>伴走とフルBPOの月額は、記帳・請求・支払までの基本料金です。</b>給与計算・勤怠・入退社などの労務や、問い合わせ対応・議事録などを含めると、範囲に応じてお見積もりで上がります。画面の数字は下限なので、月の収支はもっとも良く出た場合のものだと考えてください。</p>\n      <p>導入支援の<b>月の収支</b>は、社内から消える時間を人件費に換算し、そこからツール代とプラン月額を引いたものです。セルフは自力で進める前提のため、効果を6割に見ています。伴走とフルBPOは実務ごとお預かりするため、いまの作業時間ぜんぶが社内から消える計算です。</p>
+      <p>Q8で「わからない」以外を選んだ場合は、その実績時間に合わせて全体を補正しています。削減率は、ツールを入れただけの状態ではなく、手順を整えて運用に乗ったあとの数字です。導入の初月から出る数字ではありません。</p>
+      <p style="color:var(--ink-40)">この診断は概算であり、効果を保証するものではありません。税務・労務の個別判断は、顧問の税理士・社会保険労務士にご確認ください。</p>
+    </div>
+  </details>
+
+  <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn ghost sm" onclick="restart()">もう一度、条件を変えて診断する</button>
+  </div>
+
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <span>株式会社アベンジャーズ｜AI BPO（九州・沖縄）</span>
+  <nav style="display:flex;gap:18px;flex-wrap:wrap">
+    <a href="https://avengerz-japan.com/">コーポレートサイト</a>
+    <a href="/zeirishi/">税理士事務所の方へ</a>
+    <a href="https://hojokin.avengerz-japan.com/">九州補助金ナビ</a>
+  </nav>
+</div></footer>
+
+<div class="bar" id="bar2"><div class="wrap">
+  <div class="txt">この結果をもとに、何から始めるかを30分で整理します<small>オンライン・初回0円・売り込みなし</small></div>
+  <a class="btn teal sm" href="#consult">無料相談を申し込む</a>
+</div></div>
+
+<script>
+/* ========== データ ========== */
+const PREFS=[["fukuoka","福岡県"],["saga","佐賀県"],["nagasaki","長崎県"],["kumamoto","熊本県"],["oita","大分県"],["miyazaki","宮崎県"],["kagoshima","鹿児島県"],["okinawa","沖縄県"]];
+
+const INDUSTRIES=[
+ {id:"kensetsu",l:"建設・工事",f:1.15,extra:"工事台帳と原価の管理まで含めて組みます。"},
+ {id:"inshoku",l:"飲食",f:.95,extra:"日次の売上とシフトを自動で集めます。"},
+ {id:"kouri",l:"小売・EC",f:1.10,extra:"受注データの取込と在庫の管理を自動化します。"},
+ {id:"shukuhaku",l:"宿泊・観光",f:1.05,extra:"予約サイトごとの売上を自動で突き合わせます。"},
+ {id:"kaigo",l:"医療・介護",f:1.20,extra:"加算の記録とシフト作成の負担を減らします。"},
+ {id:"unyu",l:"運輸・物流",f:1.10,extra:"日報・点呼記録・運賃計算をデジタルに寄せます。"},
+ {id:"seizo",l:"製造",f:1.10,extra:"原価と在庫を月次で合わせられる形にします。"},
+ {id:"fudosan",l:"不動産",f:1.00,extra:"家賃の入金消込と契約書の管理を自動化します。"},
+ {id:"shigyo",l:"士業・コンサル",f:.90,extra:"顧客ごとの進捗と請求を1か所にまとめます。"},
+ {id:"biyo",l:"美容・サロン",f:.85,extra:"予約・売上・シフトを1本の流れにします。"},
+ {id:"nousui",l:"農林水産",f:.95,extra:"出荷データと補助事業の実績報告を楽にします。"},
+ {id:"other",l:"その他",f:1.00,extra:""}
+];
+
+/* 基準時間は「従業員20人・標準的な業種」での月あたり時間 */
+const TASKS=[
+ {id:"keiri", l:"記帳・証憑の入力",   h:22, cut:.65, how:"レシートと通帳をAIが読んで、freeeに仕訳を提案。人は確認だけ。"},
+ {id:"seikyu",l:"請求書の発行",       h:14, cut:.70, how:"契約内容から毎月自動で作成・送付。金額が変わる分だけ手を入れる。"},
+ {id:"keihi", l:"経費精算",           h:10, cut:.60, how:"スマホで撮るだけ。規程違反はAIが先に弾く。"},
+ {id:"shiharai",l:"支払・振込",       h:8,  cut:.45, how:"支払データは自動作成。実行の承認は人が押す。"},
+ {id:"kyuyo", l:"給与計算",           h:12, cut:.55, how:"勤怠から自動計算。手当と控除のルールを先に文書化しておく。"},
+ {id:"kintai",l:"勤怠管理",           h:9,  cut:.60, how:"打刻を自動集計。残業の予兆をAIが先に知らせる。"},
+ {id:"nyutai",l:"入退社の手続き",     h:6,  cut:.50, how:"必要書類をAIが揃えて、電子申請までつなぐ。"},
+ {id:"toiawase",l:"問い合わせ対応",   h:20, cut:.45, how:"よくある質問はAIが下書き。人は送信前に見るだけ。"},
+ {id:"hisho", l:"日程調整・秘書業務", h:8,  cut:.50, how:"メールの内容から候補日を出して、カレンダーに入れる。"},
+ {id:"gijiroku",l:"議事録・資料作成", h:12, cut:.70, how:"録音から議事録と宿題リストを自動生成。"},
+ {id:"zaiko", l:"在庫・発注",         h:10, cut:.35, how:"発注点をAIが提案。最終判断は人が行う。"},
+ {id:"saiyo", l:"採用の応募対応",     h:8,  cut:.40, how:"一次返信と日程調整を自動化。見極めは人が行う。"}
+];
+
+const EMPS=[{l:"1人（社長ひとり）",n:1,f:.3},{l:"2〜5人",n:4,f:.55},{l:"6〜20人",n:13,f:1},{l:"21〜50人",n:35,f:1.8},{l:"51〜100人",n:75,f:2.9},{l:"101人以上",n:150,f:4.3}];
+
+const PAINS=[
+ {t:"月末に請求書発行が集中して、ほかが止まる",tasks:["seikyu","keiri"]},
+ {t:"領収書の入力がいつまでも終わらない",tasks:["keiri","keihi"]},
+ {t:"給与計算が1人にしか分からない",tasks:["kyuyo","kintai"]},
+ {t:"問い合わせの電話で手が止まる",tasks:["toiawase"]},
+ {t:"社長が見積と請求を夜に作っている",tasks:["seikyu"]},
+ {t:"経理が辞めたら会社が回らない",tasks:["keiri","shiharai","kyuyo"]},
+ {t:"試算表が出てくるのが2か月後",tasks:["keiri"]},
+ {t:"現場の日報が紙で、集計に何日もかかる",tasks:["kintai","keiri"]},
+ {t:"入退社のたびに同じ書類を手で作っている",tasks:["nyutai"]},
+ {t:"Excelが壊れるのが怖くて誰も触れない",tasks:["keiri","kintai"]},
+ {t:"社内の質問が全部、社長に飛んでくる",tasks:["toiawase","gijiroku"]},
+ {t:"棚卸しで月に1日つぶれる",tasks:["zaiko"]},
+ {t:"会議の議事録を書く人がいない",tasks:["gijiroku"]},
+ {t:"応募が来ても返信が後手に回る",tasks:["saiyo"]},
+ {t:"複数拠点の数字が月末まで合わない",tasks:["keiri"]},
+ {t:"AIを入れたいが、何から手を付ければいいか分からない",tasks:["keiri","toiawase","gijiroku"]}
+];
+
+const QUESTIONS=[
+ {k:"ind", t:"どんな業種ですか。",      n:"いちばん近いものをひとつ。",   type:"one", opts:INDUSTRIES.map(x=>({v:x.id,l:x.l}))},
+ {k:"pref",t:"どちらでお仕事されていますか。", n:"県ごとに使える補助金が変わります。", type:"one", opts:PREFS.map(p=>({v:p[0],l:p[1]}))},
+ {k:"emp", t:"従業員は何人くらいですか。", n:"パート・アルバイトを含めたおおよその人数で。", type:"one", opts:EMPS.map((e,i)=>({v:i,l:e.l}))},
+ {k:"tasks",t:"いま、手間がかかっている仕事はどれですか。", n:"いくつでも選べます。選んだものだけを計算します。", type:"many", opts:TASKS.map(t=>({v:t.id,l:t.l}))},
+ {k:"kaikei",t:"会計まわりは、いまどうなっていますか。", n:"", type:"one", opts:[
+   {v:0,l:"紙とExcelでやっている",s:4},
+   {v:1,l:"会計ソフトはあるが、ほぼ手入力",s:9},
+   {v:2,l:"freeeかマネーフォワードで、自動連携も使っている",s:17},
+   {v:3,l:"税理士に任せていて、社内に数字がない",s:6}]},
+ {k:"ai", t:"生成AIは、会社として使っていますか。", n:"", type:"one", opts:[
+   {v:0,l:"使っていない",s:3},
+   {v:1,l:"個人が勝手に使っている（ルールはない）",s:8},
+   {v:2,l:"一部の業務で使っている",s:14},
+   {v:3,l:"ルールを決めて、業務に組み込んでいる",s:19}]},
+ {k:"zokujin",t:"担当者が1週間休んだら、仕事は回りますか。", n:"属人化の度合いを見ています。", type:"one", opts:[
+   {v:0,l:"止まる。その人が戻るまで待つしかない",s:3},
+   {v:1,l:"一部はマニュアルがあるが、怪しい",s:9},
+   {v:2,l:"だいたい文書になっていて、代われる",s:15},
+   {v:3,l:"誰でも同じ手順で回せる",s:19}]},
+ {k:"hours",t:"事務仕事に、会社全体で月どのくらい時間を使っていますか。", n:"分からなければ「分からない」で大丈夫です。業種と人数から推定します。", type:"one", opts:[
+   {v:-1,l:"分からない"},
+   {v:15,l:"月20時間くらいまで"},
+   {v:40,l:"月20〜60時間"},
+   {v:100,l:"月60〜150時間"},
+   {v:200,l:"月150時間以上"}]}
+];
+
+/* ===== 料金 =====
+   2026-12-13 に各社の公式ページで確認した金額。すべて年払いの月額換算・税別。
+   freee会計      https://www.freee.co.jp/pricing/ ひとり法人2,980 / スターター5,480 / スタンダード8,980 / アドバンス39,780〜
+   freee経費精算  https://www.freee.co.jp/accounting/small-medium/pricing/ 申請・承認する人 1人あたり 300円（アドバンスは650円）
+   freee人事労務  https://www.freee.co.jp/hr/pricing/ 1名あたり ミニマム400 / スターター600 / スタンダード800 / アドバンス1,100・最低5名
+   Claude         https://claude.com/pricing Team 年払い $20/席/月（月払い$25）・2〜150席。※公式に円建ての表示がないため為替で換算
+   Notion         https://www.notion.com/ja/pricing プラス¥1,650/席 ビジネス¥3,150/席（年払いの金額は公式に記載なし）
+   Google Workspace https://workspace.google.com/intl/ja/pricing.html Starter¥800 / Standard¥1,600 / Plus¥2,500（1ユーザー月・税別・300人まで）
+   LINE WORKS     https://line-works.com/pricing/ フリー¥0（30人まで）/ スタンダード年額¥450 / アドバンスト¥800（1ユーザー月・税別）  */
+/* 現場スタッフがLINEで動いている業種。ここだけLINE WORKSを足す */
+const GENBA=["kensetsu","inshoku","kouri","shukuhaku","kaigo","unyu","seizo","biyo","nousui"];
+const GW_UNIT=1600;   /* Business Standard */
+const LW_UNIT=450;    /* スタンダード・年額契約 */
+const LW_FREE=30;     /* フリープランの人数上限 */
+const FX=150; /* Claudeは公式に円建ての表示がないため、1ドル150円の概算で計上する */
+
+function freeeAcc(){
+  const n=EMPS[A.emp].n;
+  if(n<=1)  return {plan:"ひとり法人",yen:2980};
+  if(n<=5)  return {plan:"スターター",yen:5480};
+  if(n<=20) return {plan:"スタンダード",yen:8980};
+  return {plan:"アドバンス",yen:39780};
+}
+function freeeHr(){
+  if(has("kintai")) return {plan:"スタンダード（勤怠まで）",unit:800};
+  if(has("nyutai")) return {plan:"スターター（入退社まで）",unit:600};
+  return {plan:"ミニマム（給与・年末調整）",unit:400};
+}
+function priceRows(){
+  const n=EMPS[A.emp].n, s=seats(), out=[];
+  const a=freeeAcc();
+  out.push({nm:"freee会計",plan:a.plan,yen:a.yen});
+  if(has("keihi")&&a.plan!=="ひとり法人"){
+    const u=a.plan==="アドバンス"?650:300;
+    out.push({nm:"　└ 経費精算（従量）",plan:`申請・承認する人 ${n}名 × ${u}円`,yen:n*u});
+  }
+  if(has("kyuyo")||has("kintai")||has("nyutai")){
+    const h=freeeHr(), p=Math.max(5,n);
+    out.push({nm:"freee人事労務",plan:`${h.plan}　${p}名 × ${h.unit}円`,yen:p*h.unit});
+  }
+  out.push({nm:"Claude",plan:`Team　$20/席 × ${s}席（1ドル${FX}円で概算）`,yen:20*s*FX});
+  const nu=n>=21?3150:1650, np=n>=21?"ビジネス":"プラス";
+  out.push({nm:"Notion",plan:`${np}　${s}席 × ${yen(nu)}円`,yen:s*nu});
+  /* Google Workspace はすでに契約済みの会社が多いので、初期値0円。未導入なら単価を入れてもらう */
+  out.push({nm:"Google Workspace",plan:`Business Standard ${yen(GW_UNIT)}円 × ${n}名 ＝ ${yen(GW_UNIT*n)}円。すでにご契約なら0円のまま`,yen:0});
+  if(GENBA.includes(A.ind)){
+    const lwFree=n<=LW_FREE;
+    out.push({nm:"LINE WORKS",
+      plan:lwFree?`フリー（${LW_FREE}名まで無料）`:`スタンダード ${yen(LW_UNIT)}円 × ${n}名`,
+      yen:lwFree?0:LW_UNIT*n});
+  }
+  return out;
+}
+
+/* ===== アベンジャーズの料金（2026-12-13 決定）=====
+   いずれも税別。「〜」は下限で、業務量に応じて上がる。
+   添字は EMPS の並び（1人／2〜5／6〜20／21〜50／51〜100／101人〜）。
+   1〜5人は「小規模枠」。事業計画のエントリー小規模（月3万）と、
+   いまのBPO平均単価（月5.1万）を根拠にした別建て。 */
+const BAND          = ["小規模枠","小規模枠","","中規模枠","大規模枠","大規模枠"];
+const FEE_SELF      = 39800;  /* 買い切り・全規模共通 */
+const FEE_BANSO_INIT= [ 50000, 50000,100000,200000,300000,300000];
+const FEE_BANSO     = [ 29800, 29800, 98000,148000,298000,298000];
+const FEE_BPO_INIT  = 0;      /* フルBPOは全規模とも初期0円 */
+const FEE_BPO       = [ 48900, 48900,150000,250000,400000,400000];
+const FEE_KANSA     = 25000;
+/* 伴走・フルBPOの月額は「記帳・請求・支払」までの基本料金。
+   労務（給与・勤怠・入退社）やそれ以外を足すと、見積もりで上がる。 */
+const BASE_TASKS=["keiri","seikyu","shiharai"];
+const addOns=()=>A.tasks.filter(t=>!BASE_TASKS.includes(t))
+                        .map(t=>(TASKS.find(x=>x.id===t)||{l:t}).l);  /* 伴走の完了後に残す「AI経理監査顧問」 */
+
+/* ========== 状態 ========== */
+let A={ind:null,pref:null,emp:null,tasks:[],kaikei:null,ai:null,zokujin:null,hours:-1};
+let qi=0, SAVE=0, NOW=0, AFTER=0, WAGE=2500, TOOL=0, SCORE=0, RANK="—";
+const $=id=>document.getElementById(id);
+const has=t=>A.tasks.includes(t);
+const seats=()=>Math.max(2,Math.min(12,Math.round(EMPS[A.emp].n/6)+1));
+const yen=n=>n.toLocaleString("ja-JP");
+
+/* ========== 悩みチップ ========== */
+$("chips").innerHTML=PAINS.map((p,i)=>`<button class="chip" onclick="fromPain(${i})">「${p.t}」</button>`).join("");
+function fromPain(i){A.tasks=PAINS[i].tasks.slice();start();}
+
+/* ========== 診断の進行 ========== */
+function start(){qi=0;$("top").style.display="none";$("result").style.display="none";$("quiz").style.display="block";render();window.scrollTo(0,0);}
+function restart(){A={ind:null,pref:null,emp:null,tasks:[],kaikei:null,ai:null,zokujin:null,hours:-1};$("bar2").style.display="none";$("result").style.display="none";$("top").style.display="block";window.scrollTo(0,0);}
+
+function render(){
+  const q=QUESTIONS[qi];
+  $("bar").style.width=((qi)/QUESTIONS.length*100)+"%";
+  $("qnum").textContent="QUESTION "+(qi+1);
+  $("qcount").textContent=(qi+1)+" / "+QUESTIONS.length;
+  $("qtitle").textContent=q.t;
+  $("qnote").textContent=q.n;
+  $("back").style.visibility=qi===0?"hidden":"visible";
+  const cur=A[q.k];
+  $("opts").innerHTML=q.opts.map(o=>{
+    const on=q.type==="many"?A.tasks.includes(o.v):(cur===o.v);
+    return `<button class="opt${on?" on":""}" data-v="${o.v}" onclick="pick(this,'${q.type}')">`+
+           (q.type==="many"?`<span class="box">✓</span>`:``)+`<span>${o.l}</span></button>`;
+  }).join("");
+  $("next").textContent=qi===QUESTIONS.length-1?"結果を見る　→":"つぎへ　→";
+  setNext();
+}
+function pick(el,type){
+  const q=QUESTIONS[qi];
+  let v=el.dataset.v; if(!isNaN(v)&&q.k!=="ind"&&q.k!=="pref"&&q.k!=="tasks")v=Number(v);
+  if(type==="many"){
+    const i=A.tasks.indexOf(v);
+    if(i>=0){A.tasks.splice(i,1);el.classList.remove("on");}else{A.tasks.push(v);el.classList.add("on");}
+  }else{
+    A[q.k]=v;
+    [...$("opts").children].forEach(c=>c.classList.remove("on"));el.classList.add("on");
+    setTimeout(()=>next(),180);
+  }
+  setNext();
+}
+function setNext(){
+  const q=QUESTIONS[qi];
+  const ok=q.type==="many"?A.tasks.length>0:(A[q.k]!==null&&A[q.k]!==undefined);
+  $("next").disabled=!ok;
+}
+function prev(){if(qi>0){qi--;render();window.scrollTo(0,0);}}
+function next(){
+  if(qi<QUESTIONS.length-1){qi++;render();window.scrollTo(0,0);}
+  else{show();}
+}
+
+/* ========== 結果 ========== */
+function show(){
+  $("quiz").style.display="none";$("result").style.display="block";$("bar2").style.display="block";
+  window.scrollTo(0,0);
+  buildPrices();
+  calc();
+}
+
+function scoreOf(k){const q=QUESTIONS.find(x=>x.k===k);const o=q.opts.find(x=>x.v===A[k]);return o&&o.s!==undefined?o.s:0;}
+
+function calc(){
+  const ind=INDUSTRIES.find(x=>x.id===A.ind), emp=EMPS[A.emp];
+  const wage=Number($("wage").value);
+  $("wagev").textContent=yen(wage)+"円";
+
+  /* --- 工数 --- */
+  const sel=TASKS.filter(t=>A.tasks.includes(t.id));
+  let rows=sel.map(t=>({...t,hrs:t.h*ind.f*emp.f}));
+  let raw=rows.reduce((s,r)=>s+r.hrs,0);
+  if(A.hours>0&&raw>0){const k=A.hours/raw;rows=rows.map(r=>({...r,hrs:r.hrs*k}));}
+  const now=rows.reduce((s,r)=>s+r.hrs,0);
+  const after=rows.reduce((s,r)=>s+r.hrs*(1-r.cut),0);
+  const saveY=(now-after)*wage*12; SAVE=saveY; NOW=now; AFTER=after; WAGE=wage;
+
+  $("k1").innerHTML=Math.round(now)+'<u>時間/月</u>';
+  $("k2").innerHTML=Math.round(after)+'<u>時間/月</u>';
+  $("k3").innerHTML=Math.round(saveY/10000)+'<u>万円/年</u>';
+
+  /* --- スコア --- */
+  const ax=[
+   {t:"数字の見える化",v:scoreOf("kaikei")},
+   {t:"AIの使い方",v:scoreOf("ai")},
+   {t:"仕組み化（属人化）",v:scoreOf("zokujin")},
+   {t:"手作業の残りぐあい",v:Math.max(2,20-A.tasks.length*2.2)},
+   /* 従業員1人あたりの事務時間。月3時間以下なら満点、15時間で最低 */
+   {t:"時間の使い方",v:Math.max(2,Math.min(20,20-(now/Math.max(1,emp.n)-3)*1.5))}
+  ];
+  const total=Math.round(ax.reduce((s,a)=>s+a.v,0));
+  SCORE=total;
+  $("score").textContent=total;
+  $("arc").style.strokeDashoffset=540-(540*total/100);
+  $("axes").innerHTML=ax.map(a=>`<div class="ax"><span class="t">${a.t}</span><span class="b"><i style="width:${a.v/20*100}%"></i></span><span class="n">${Math.round(a.v)}<small style="color:var(--ink-40)">/20</small></span></div>`).join("");
+
+  const R=total>=78?["Ａ","先に進んでいる会社です","すでに土台はできています。ここから先は、人が判断に集中できるところまで自動化を押し上げる段階です。"]
+         :total>=60?["Ｂ","あと一歩の会社です","道具は入っています。使い方のルールと手順書が揃えば、一気に時間が空きます。"]
+         :total>=40?["Ｃ","土台づくりの段階です","まず数字が自動で集まる状態を作ること。そこができれば、AIに渡せる仕事が一気に増えます。"]
+         :total>=22?["Ｄ","これから始める段階です","いきなり全部は変えません。いちばん重い１業務から手を付けるのが近道です。"]
+         :["Ｅ","まだ手つかずの状態です","裏を返せば、削減できる余地がいちばん大きい状態です。最初の3か月で見える変化が出ます。"];
+  RANK=R[0]+"（"+R[1]+"）";
+  $("rank").textContent="ランク "+R[0]+"　"+R[1];
+  const lowest=ax.slice().sort((a,b)=>a.v-b.v)[0];
+  $("verdict").innerHTML=`${R[2]}<br>いちばん弱いのは <b>${lowest.t}</b> です。${ind.extra?ind.l+"のばあい、"+ind.extra:""}まずここから着手すると、<b>月 約${Math.round(now-after)}時間</b>・<b>年 約${Math.round(saveY/10000)}万円</b>ぶんの余地が取り戻せます。`;
+  $("profile").textContent=`${ind.l}／${PREFS.find(p=>p[0]===A.pref)[1]}／${emp.l}`;
+
+  /* --- AI化マップ --- */
+  $("map").innerHTML=rows.map(r=>{
+    const cl=r.cut>=.6?"g1":(r.cut>=.35?"g2":"g3");
+    return `<div class="maprow"><span><i class="dot ${cl}"></i>${r.l}</span><span class="how">${r.how}</span><span class="hrs">${Math.round(r.hrs)}h → ${Math.round(r.hrs*(1-r.cut))}h</span></div>`;
+  }).join("")+
+  `<div class="maprow"><span><i class="dot g3"></i>税務の判断・価格交渉・採用の最終決定</span><span class="how">AIには渡しません。ここに時間を使えるようにするのが目的です。</span><span class="hrs">人が残る</span></div>`;
+
+  /* --- スタック --- */
+  $("stackfor").textContent=ind.l+"・"+emp.l;
+  $("flow").innerHTML=`レシート・通帳・メール${GENBA.includes(A.ind)?"・現場のLINE":""}　→　<b>freee</b>　→　<b>Claude</b>　→　<b>Notion</b>　→　社長の手元に数字が届く`;
+  const boxes=[
+   {nm:"freee",ro:"数字がたまる場所",li:["会計：銀行とカードを自動で取り込む","請求書：毎月の発行を自動化",...(has("kyuyo")||has("kintai")?["人事労務：勤怠から給与まで"]:[])]},
+   {nm:"Claude",ro:"読む・書く・下書きする",li:["仕訳とレポートの下書き",...(has("toiawase")?["問い合わせメールの返信案"]:[]),...(has("gijiroku")?["議事録と宿題リストの自動作成"]:[]),"異常な数字を見つけて知らせる"]},
+   {nm:"Notion",ro:"決まりごとを置く場所",li:["業務手順書とマニュアル","タスクと担当の管理","顧客ごとのやりとりの履歴"]}
+  ];
+  boxes.push({nm:"Google Workspace",ro:"やりとりと書類の置き場",li:["Gmail・カレンダー・Drive","GmailとドキュメントでGeminiが使える","Claudeに渡す資料の置き場所"]});
+  if(GENBA.includes(A.ind))boxes.push({nm:"LINE WORKS",ro:"現場とのつなぎ",li:["現場はLINEのまま使える","会社としてトークを管理・保存できる","30名までは無料で始められる"]});
+  $("stack").innerHTML=boxes.map(b=>`<div class="sbox"><div class="nm">${b.nm}</div><div class="ro">${b.ro}</div><ul>${b.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+  /* --- 補助金 --- */
+  const pn=PREFS.find(p=>p[0]===A.pref);
+  $("prefname").textContent=pn[1];
+  $("sublink").href="https://hojokin.avengerz-japan.com/pref/"+pn[0]+"/";
+  $("subtext").textContent=`${pn[1]}で受付中の制度と、国・県の制度をまとめて検索できます。IT導入・DX・省力化の枠に当てはまれば、初期費用の一部がまかなえます。`;
+
+  sumPrice();
+}
+
+/* --- 料金表 --- */
+function buildPrices(){
+  $("pricerows").innerHTML=priceRows().map(p=>
+    `<tr><td><b>${p.nm}</b></td><td style="color:var(--ink-55);font-size:13px">${p.plan}</td>
+     <td class="r"><input class="price" type="number" step="100" value="${p.yen}" oninput="sumPrice()"> 円</td></tr>`).join("");
+  sumPrice();
+}
+function sumPrice(){
+  let s=0;document.querySelectorAll("#pricerows input.price").forEach(i=>s+=Number(i.value||0));
+  $("pricesum").textContent=yen(s)+" 円 / 月";
+  $("peryear").textContent="年額 "+yen(s*12)+" 円";
+  TOOL=s; renderPlans();
+  if($("netline")){
+    const net=SAVE-s*12, man=n=>Math.round(n/10000);
+    $("netline").innerHTML=SAVE<=0?"診断結果が出ると、削減額との差引がここに表示されます。"
+      :(net>0
+        ?`空く時間（年 <b>${man(SAVE)}万円</b>）からツール代（年 <b>${man(s*12)}万円</b>）を引くと、<b style="color:var(--ai);font-size:17px">年 ${man(net)}万円</b> のプラスです。<span style="color:var(--ink-55);font-size:13px">※ アベンジャーズの導入支援費は、この差引には含めていません。</span>`
+        :`空く時間（年 ${man(SAVE)}万円）より、ツール代（年 ${man(s*12)}万円）のほうが大きくなります。<span style="color:var(--ink-55);font-size:13px">この規模なら、全部を入れずに重い業務だけに絞るか、アベンジャーズが実務ごと引き受ける形（フルBPO）のほうが合います。</span>`);
+  }
+  const n=EMPS[A.emp].n, c=[];
+  if(n>=101)c.push("従業員101名以上はfreee会計エンタープライズ（料金非公開・要問い合わせ）になる場合があります。");
+  if(freeeAcc().plan==="アドバンス")c.push("アドバンスは「39,780円〜」と表記されており、実際の金額は構成によって変わります。");
+  if(n<5&&(has("kyuyo")||has("kintai")||has("nyutai")))c.push("freee人事労務は最低5名からの契約のため、5名ぶんで計算しています。");
+  c.push("Notionは年払いで最大20%お得とされていますが、年払いの金額は公式に記載がないため月額表示のまま計算しています。");
+  $("pricecaveat").textContent="※ "+c.join(" ");
+}
+
+/* --- 導入支援の3プラン --- */
+function renderPlans(){
+  if(!$("plans")||A.emp===null)return;
+  const e=A.emp;
+  /* 社内から消える時間。
+     セルフは「AIで減るぶん」だが、自力だと設計どおりには届きにくいので6割で見る。
+     伴走とフルBPOは実務ごと預けるので「いまの時間ぜんぶ」。 */
+  const freed={self:(NOW-AFTER)*WAGE*.6, banso:NOW*WAGE, bpo:NOW*WAGE};
+
+  const P=[
+   {id:"self", nm:"セルフ", rec:false, for:"自分たちで動かせる会社むけ",
+    li:["この診断をもとにした構成図","freee・Notionの初期設定チェックリスト","業務ごとのAIプロンプト集","60分のレクチャー 1回"],
+    init:FEE_SELF, initNote:"買い切り", month:0, monthNote:"なし", freed:freed.self,
+    tail:"設定と運用はご自身で。自力では設計どおりに届きにくいので、ここでは効果を6割で見ています。つまずいたら、あとから伴走に切り替えられます。"},
+   {id:"banso",nm:"伴走", rec:true, for:"担当者はいるが、手が回らない会社むけ",
+    li:["<b>2年契約</b>（24か月）","1年目：アベンジャーズが実務ごと巻き取る","2年目：AIの仕組みを一緒に作って現場に返す（補助金の主戦場）","社内マニュアルと研修つき"],
+    init:FEE_BANSO_INIT[e], initNote:"初期設定ぶん", month:FEE_BANSO[e], monthNote:"24か月", freed:freed.banso,
+    tail:`2年で自走できる形にして終わります。そのあとは、月 ${yen(FEE_KANSA)}円ほどの「AI経理監査顧問」だけが残ります。`},
+   {id:"bpo",  nm:"フルBPO", rec:false, for:"経理担当がいない会社・今後は経理を社内に置かない会社むけ",
+    li:["記帳・請求・支払をまるごと代行","給与計算と労務手続き（範囲に応じて加算）","月次レポートの提出","税理士・社労士との連携","<b>退職を機に、補充せず外に出す</b>という使い方もできます"],
+    init:FEE_BPO_INIT, initNote:"なし", month:FEE_BPO[e], monthNote:"継続", freed:freed.bpo,
+    tail:"初期費用はいただきません。<b>経理を社内に持たない</b>と決めている会社にも向いています。採用も教育も引き継ぎもいらないので、担当者を1名雇うより安く収まるかで見てください。"}
+  ];
+
+  $("zeirishiNote").hidden = (A.ind!=="shigyo");
+  const AD=addOns();
+  $("plans").innerHTML=P.map(p=>{
+    const net=p.freed-TOOL-p.month;
+    const back=(p.init>0&&net>0)?Math.max(1,Math.ceil(p.init/net)):null;
+    const line=net>0
+      ? `<div style="margin-top:14px;padding:13px 15px;background:rgba(48,168,176,.08);border-radius:10px;font-size:13px;line-height:1.75">
+           月の収支 <b style="font-family:var(--serif);font-size:17px;color:var(--ai)">＋${yen(Math.round(net))}円</b>
+           ${back?(back<=24?`<br>初期ぶんは <b>${back}か月</b> で取り返せます。`:`<br>ただし初期ぶんの回収には2年以上かかります。範囲をしぼったほうがよさそうです。`)
+                 :(p.init===0?`<br>初期費用がないので、<b>初月から</b>黒字です。`:"")}
+           ${p.month&&AD.length?`<br><span style="color:var(--ink-55)">下限の月額で計算しています。範囲を広げるぶん、この数字は下がります。</span>`:""}</div>`
+      : `<div style="margin-top:14px;padding:13px 15px;background:var(--ice);border-radius:10px;font-size:13px;line-height:1.75">
+           この規模では、空く時間の人件費より費用のほうが大きくなります。<br>無理に全部そろえず、<b>いちばん重い1業務だけ</b>から始めるのが現実的です。</div>`;
+    return `<div class="plan${p.rec?" rec":""}">${p.rec?'<span class="badge">いちばん多い</span>':""}
+      <h4>${p.nm}</h4><div class="for">${p.for}</div>
+      <ul>${p.li.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="pr"><span>初期 <small style="color:var(--ink-40)">${p.initNote}</small></span><b style="color:var(--ink)">${p.init===0?"0円":yen(p.init)+(p.id==="self"?"円":"円〜")}</b></div>
+      <div class="pr" style="border:none;padding-top:6px"><span>月額 <small style="color:var(--ink-40)">${p.monthNote}</small></span><b style="color:var(--ink)">${p.month?yen(p.month)+"円〜":"—"}</b></div>
+      ${p.month&&AD.length?`<p style="font-size:12px;color:var(--ink-55);margin:8px 0 0;line-height:1.7;padding:9px 12px;background:var(--ice);border-radius:8px">
+         この月額は <b>記帳・請求・支払</b> までの基本料金です。お選びの <b>${AD.join("・")}</b> を含めると、お見積もりで上がります。</p>`:""}
+      ${line}
+      <p style="font-size:12.5px;color:var(--ink-55);margin:13px 0 0;line-height:1.75">${p.tail}</p>
+    </div>`;
+  }).join("");
+
+  $("planfor").textContent="税別／"+EMPS[e].l+"の場合"+(BAND[e]?"（"+BAND[e]+"）":"");
+}
+
+/* --- 共有 --- */
+/* ===== 申し込みフォーム =====================================================
+   いまは九州補助金ナビと同じGoogleフォームに送っている。項目がそのまま使えるため。
+   専用フォームを作ったら、下の FORM の action と entry 番号を差し替えるだけでよい。
+   取り方：フォームの「プレビュー」→ 右クリック「ページのソースを表示」→
+   entry.123456789 を項目の順に拾う。
+   ------------------------------------------------------------------------- */
+const FORM={
+  action:"https://docs.google.com/forms/d/e/1FAIpQLSf50prXwQIG-6SyIUWuhsFDrz88ynzap4OCnrccrnNUta6h6A/formResponse",
+  co  :"entry.430180338",   /* 会社名・屋号 */
+  nm  :"entry.1511207618",  /* お名前 */
+  ml  :"entry.1296369608",  /* メールアドレス */
+  tl  :"entry.841667301",   /* 電話番号 */
+  pref:"entry.1188164056",  /* 県 */
+  city:"entry.790976469",   /* 市区町村 */
+  ind :"entry.750337226",   /* 業種（産業分類の選択肢に合わせる） */
+  emp :"entry.474631954",   /* 従業員数 */
+  when:"entry.1692219564",  /* 時期 */
+  want:"entry.1864532946",  /* やりたいこと（必須項目） */
+  msg :"entry.256868810"    /* 相談内容（ここに診断結果を全部入れる） */
+};
+/* 診断の業種 → 補助金ナビのフォームにある産業分類の選択肢 */
+const IND2FORM={kensetsu:"建設業",inshoku:"宿泊業、飲食サービス業",kouri:"卸売業、小売業",
+  shukuhaku:"宿泊業、飲食サービス業",kaigo:"医療、福祉",unyu:"運輸業、郵便業",seizo:"製造業",
+  fudosan:"不動産業、物品賃貸業",shigyo:"学術研究、専門・技術サービス業",
+  biyo:"生活関連サービス業、娯楽業",nousui:"農業、林業",other:"サービス業（他に分類されないもの）"};
+const EMP2FORM=["1人（個人事業主）","2〜5人","6〜20人","21〜50人","51〜100人","101人以上"];
+
+function openForm(){
+  const f=$("leadform");
+  f.hidden=false;
+  $("consultBtn").disabled=true;
+  $("consultBtn").textContent="下の欄にご記入ください";
+  f.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>$("f_co").focus(),400);
+}
+
+/* 診断の中身を、人が読める1本のテキストにまとめる */
+function resultText(){
+  const ind=INDUSTRIES.find(x=>x.id===A.ind)||{l:"—"}, emp=EMPS[A.emp];
+  const pref=(PREFS.find(x=>x[0]===A.pref)||["","—"])[1];
+  const tasks=A.tasks.map(t=>(TASKS.find(x=>x.id===t)||{l:t}).l).join("・")||"なし";
+  const rows=priceRows().map(r=>`${r.nm} ${yen(r.yen)}円`).join(" / ");
+  return [
+   "【バックオフィスAI診断からの申し込み】",
+   `業種：${ind.l}／エリア：${pref}／従業員数：${emp.l}`,
+   `スコア：${SCORE}点（ランク${RANK}）`,
+   `減らしたい業務：${tasks}`,
+   `いまの事務時間：月 約${Math.round(NOW)}時間 → 導入後 約${Math.round(AFTER)}時間`,
+   `想定ツール代：月 ${yen(TOOL)}円（${rows}）`,
+   `時間単価の設定：${yen(WAGE)}円`,
+   "",
+   "■ ご本人の記入",
+   ($("f_msg").value||"（記入なし）")
+  ].join("\n");
+}
+
+document.addEventListener("submit",function(e){
+  if(e.target.id!=="leadform") return;
+  e.preventDefault();
+  const f=e.target, btn=$("leadsend"), err=$("leaderr");
+  if(!f.reportValidity()) return;
+  err.hidden=true; btn.disabled=true; btn.textContent="送信しています…";
+  if($("hp").value){ f.hidden=true; $("leaddone").hidden=false; return; }  /* ボット避け */
+
+  const d=new URLSearchParams();
+  d.append("fvv","1");
+  d.append(FORM.co,  $("f_co").value);
+  d.append(FORM.nm,  $("f_nm").value);
+  d.append(FORM.ml,  $("f_ml").value);
+  d.append(FORM.tl,  $("f_tl").value);
+  d.append(FORM.pref,(PREFS.find(x=>x[0]===A.pref)||["",""])[1]);
+  d.append(FORM.city,$("f_ct").value);
+  d.append(FORM.ind, IND2FORM[A.ind]||"分類不能の産業");
+  d.append(FORM.emp, EMP2FORM[A.emp]||"");
+  d.append(FORM.when,$("f_wh").value);
+  d.append(FORM.want,"IT・DXを進めたい");
+  d.append(FORM.msg, resultText());
+
+  fetch(FORM.action,{method:"POST",mode:"no-cors",body:d})
+    .then(()=>{ f.hidden=true; $("leaddone").hidden=false;
+                $("leaddone").scrollIntoView({behavior:"smooth",block:"center"}); })
+    .catch(()=>{ btn.disabled=false; btn.textContent="この内容で申し込む";
+                 err.hidden=false;
+                 err.textContent="送信できませんでした。お手数ですが info@avengerz-japan.com までメールでご連絡ください。"; });
+});
+
+function share(){
+  const q=new URLSearchParams({i:A.ind,p:A.pref,e:A.emp,t:A.tasks.join(","),k:A.kaikei,a:A.ai,z:A.zokujin,h:A.hours}).toString();
+  const url=location.origin+location.pathname+"?"+q;
+  navigator.clipboard?.writeText(url);
+  history.replaceState(null,"","?"+q);
+  alert("この結果のURLをコピーしました。社内での共有にお使いください。\n\n"+url);
+}
+(function load(){
+  const u=new URLSearchParams(location.search);
+  if(!u.get("i"))return;
+  A={ind:u.get("i"),pref:u.get("p"),emp:Number(u.get("e")),tasks:(u.get("t")||"").split(",").filter(Boolean),
+     kaikei:Number(u.get("k")),ai:Number(u.get("a")),zokujin:Number(u.get("z")),hours:Number(u.get("h"))};
+  $("top").style.display="none";show();
+})();
+</script>
+</body></html>
