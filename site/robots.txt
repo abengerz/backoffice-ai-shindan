@@ -1,0 +1,6 @@
+# shindan.avengerz-japan.com
+# 全ページをクロールしてよい。サイトマップの場所をここで知らせる。
+User-agent: *
+Allow: /
+
+Sitemap: https://shindan.avengerz-japan.com/sitemap.xml

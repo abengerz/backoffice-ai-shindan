@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ページを増やしたら、ここにも <url> を足すこと。
+  この site/ は静的HTMLを直接置いているだけでビルドが無いので、
+  サイトマップも手で書いている。lastmod は中身を直した日に合わせる。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://shindan.avengerz-japan.com/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shindan.avengerz-japan.com/zeirishi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
