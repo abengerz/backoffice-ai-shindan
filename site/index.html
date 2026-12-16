@@ -20,6 +20,12 @@
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#23272F">
+<!-- 計測。九州補助金ナビと同じGA4プロパティを共用している（2026-12-17）。
+     サイトの区別は GA4 側の「ホスト名」で付く（shindan.avengerz-japan.com）ので、
+     レポートでホスト名を条件にすれば診断サイトだけを見られる。
+     ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"バックオフィスAI診断","url":"https://shindan.avengerz-japan.com/","inLanguage":"ja","description":"8つの質問に答えると、いまのAI活用度が100点満点のスコアで分かります。九州・沖縄の事業者向け。登録不要。","publisher":{"@type":"Organization","name":"株式会社アベンジャーズ","url":"https://avengerz-japan.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">

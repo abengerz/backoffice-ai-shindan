@@ -20,6 +20,12 @@
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#23272F">
+<!-- 計測。九州補助金ナビと同じGA4プロパティを共用している（2026-12-17）。
+     サイトの区別は GA4 側の「ホスト名」で付く（shindan.avengerz-japan.com）ので、
+     レポートでホスト名を条件にすれば診断サイトだけを見られる。
+     ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"税理士事務所むけ AIパートナープラン","url":"https://shindan.avengerz-japan.com/zeirishi/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"バックオフィスAI診断","url":"https://shindan.avengerz-japan.com/"},"publisher":{"@type":"Organization","name":"株式会社アベンジャーズ","url":"https://avengerz-japan.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"バックオフィスAI診断","item":"https://shindan.avengerz-japan.com/"},{"@type":"ListItem","position":2,"name":"税理士事務所の方へ","item":"https://shindan.avengerz-japan.com/zeirishi/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
