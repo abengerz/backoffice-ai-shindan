@@ -70,9 +70,13 @@ nav.main a:hover{color:var(--ai)}
 
 /* hero */
 .hero{padding:70px 0 8px;position:relative;overflow:hidden}
-/* ヒーロー背景の九州・沖縄マップ（補助金ナビと同じ地図データ） */
+/* ヒーロー背景の九州・沖縄マップ（補助金ナビと同じ地図データ）
+   横位置はトップページと同じ考え方。画面の端ではなく本文の列にそろえる。
+   本文の列は最大1180px＋左右24pxで右端は中央から566px、svgの右側には
+   実体より28pxの余白があるので594を引く。1210pxより狭いと列が先に縮むため
+   max() で画面端から24pxに切り替える。詳しい経緯はトップページ側のコメント。 */
 .hero .wrap{position:relative;z-index:1}
-.hero-map{position:absolute;top:50%;right:2.5%;transform:translateY(-50%);
+.hero-map{position:absolute;top:50%;right:max(24px,calc(50% - 594px));transform:translateY(-50%);
   width:min(29vw,340px);z-index:0;pointer-events:none}
 .hero-map svg{display:block;width:100%;height:auto}
 .hero-map path{fill:var(--ai);fill-opacity:.13;stroke:var(--ai);stroke-opacity:.34;stroke-width:1;
