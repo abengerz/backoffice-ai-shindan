@@ -85,19 +85,33 @@ nav.main a:hover{color:var(--ai)}
 .hero-sub{color:var(--ink-70);font-size:16px;max-width:720px;margin:20px 0 0}
 .ctarow{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hero-fine{color:var(--ink-40);font-size:12.5px;margin-top:16px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:12px;margin-top:36px}
-.fact{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--r-m);padding:18px 20px 16px;
-  position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
-.fact::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ai);
-  transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease)}
-.fact:hover{transform:translateY(-3px);box-shadow:var(--sh-up);border-color:rgba(48,168,176,.35)}
-.fact:hover::before{transform:scaleY(1)}
-.fact b{display:flex;align-items:baseline;gap:1px;font-family:var(--serif);font-size:34px;font-weight:800;
-  line-height:1.1;color:var(--ai);white-space:nowrap;font-variant-numeric:tabular-nums}
-.fact b.word{font-size:30px;letter-spacing:-.01em}
-.fact b em{font-style:normal;font-size:21px;font-weight:700;color:var(--ai);opacity:.72}
-.fact span{display:block;font-size:12.5px;color:var(--ink-55);margin-top:7px;line-height:1.6}
-.fact span small{display:block;font-size:11px;color:var(--ink-40);margin-top:2px;letter-spacing:.02em}
+/* 九州補助金ナビのトップの数字カード（.ledger）と同じ見た目にそろえている。
+   同じ会社の2サイトで数字の出し方が違うと、別物に見えてしまうため。
+   数字は ink、単位だけ小さく薄く、1枚目だけ反転して主役にする。
+   数字を <i> で包んでいるので font-style:normal を明示する。これが無いと
+   ブラウザの既定で斜体になる（<em> 側には最初から指定があった）。 */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.fact{background:var(--paper-2);border:1px solid var(--rule-2);border-radius:var(--r-l);
+  padding:26px 24px;box-shadow:var(--sh)}
+.fact b{display:flex;align-items:baseline;gap:1px;font-family:var(--serif);font-weight:800;
+  font-size:clamp(24px,3vw,36px);line-height:1;letter-spacing:-.01em;color:var(--ink);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact b i{font-style:normal}
+.fact b.word{letter-spacing:-.01em}
+.fact b em{font-style:normal;font-size:.40em;font-family:var(--sans);font-weight:700;
+  margin-left:5px;color:var(--ink-40)}
+.fact span{display:block;font-size:12px;letter-spacing:.04em;color:var(--ink-55);
+  margin-top:12px;font-weight:500;line-height:1.6}
+.fact span small{display:block;font-size:11px;color:var(--ink-40);margin-top:3px;
+  letter-spacing:.02em;font-weight:400}
+/* いちばん効く数字（累計300社）だけ反転させて主役にする */
+.fact.lead{background:var(--ink);border-color:var(--ink)}
+.fact.lead b{color:#fff}
+.fact.lead b em{color:rgba(255,255,255,.52)}
+.fact.lead span{color:rgba(255,255,255,.70)}
+.fact.lead span small{color:rgba(255,255,255,.45)}
+/* 補助金ナビと同じ1000pxで2列に折る。4列のままだと狭い画面で数字が潰れる */
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,1fr)}}
 
 /* sections */
 section/* ===== AI BPOとは（診断サイトと同じ図。先生の領域との境目を足してある） ===== */
@@ -272,7 +286,7 @@ footer.site a:hover{color:var(--ai)}
   <p class="hero-fine">初回のご相談は無料です。事務所の状況をうかがって、やるならどこからかをお話しします。売り込みはいたしません。</p>
 
   <div class="facts">
-    <div class="fact"><b><i class="cnt" data-to="300" data-dec="0">0</i><em>+</em></b><span>社の経理を実務で回してきました<small>累計</small></span></div>
+    <div class="fact lead"><b><i class="cnt" data-to="300" data-dec="0">0</i><em>+</em></b><span>社の経理を実務で回してきました<small>累計</small></span></div>
     <div class="fact"><b><i class="cnt" data-to="16.6" data-dec="1">0</i><em>h</em></b><span>1社あたりの月間作業時間<small>自社実績</small></span></div>
     <div class="fact"><b class="word">freee</b><span>移行・申告・人事労務の実務<small>MFからの移行も自分たちで</small></span></div>
     <div class="fact"><b><i class="cnt" data-to="8" data-dec="0">0</i><em>県</em></b><span>九州・沖縄をカバー<small>補助金サイトも自社運営</small></span></div>
