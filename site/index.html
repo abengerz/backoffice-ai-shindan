@@ -26,6 +26,12 @@
      ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
+<!-- Clarity（どこで離脱したかを見るため）。補助金ナビと同じプロジェクト zqo3wc01as。
+     ⚠️ 録画はMicrosoftのサーバーへ送られる。トップには「答えた内容はこの端末の
+        中だけで計算します。サーバーには送りません」と書いてあるので、答えと結果、
+        および問い合わせフォームには data-clarity-mask を付けて中身を送らない。
+        マスクした要素の文字は送信前に伏せ字になる。 -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqo3wc01as");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"バックオフィスAI診断","url":"https://shindan.avengerz-japan.com/","inLanguage":"ja","description":"8つの質問に答えると、いまのAI活用度が100点満点のスコアで分かります。九州・沖縄の事業者向け。登録不要。","publisher":{"@type":"Organization","name":"株式会社アベンジャーズ","url":"https://avengerz-japan.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -400,7 +406,7 @@ footer.site a:hover{color:var(--ai)}
   <div class="qhead"><span class="qnum" id="qnum">QUESTION 1</span><span class="qcount" id="qcount">1 / 8</span></div>
   <h2 class="qtitle" id="qtitle"></h2>
   <p class="qnote" id="qnote"></p>
-  <div class="opts" id="opts"></div>
+  <div class="opts" id="opts" data-clarity-mask="true"></div>
   <div class="qfoot">
     <button class="back" id="back" onclick="prev()">← 前の質問にもどる</button>
     <button class="btn" id="next" onclick="next()">つぎへ　→</button>
@@ -408,7 +414,7 @@ footer.site a:hover{color:var(--ai)}
 </div></section>
 
 <!-- ============ RESULT ============ -->
-<section id="result"><div class="wrap">
+<section id="result" data-clarity-mask="true"><div class="wrap">
 
   <div class="sec" style="margin-top:18px">
     <div class="sec-h"><b>診断結果</b><span id="profile"></span></div>

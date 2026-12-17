@@ -26,6 +26,12 @@
      ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
+<!-- Clarity（どこで離脱したかを見るため）。補助金ナビと同じプロジェクト zqo3wc01as。
+     ⚠️ 録画はMicrosoftのサーバーへ送られる。トップには「答えた内容はこの端末の
+        中だけで計算します。サーバーには送りません」と書いてあるので、答えと結果、
+        および問い合わせフォームには data-clarity-mask を付けて中身を送らない。
+        マスクした要素の文字は送信前に伏せ字になる。 -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqo3wc01as");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"税理士事務所むけ AIパートナープラン","url":"https://shindan.avengerz-japan.com/zeirishi/","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"バックオフィスAI診断","url":"https://shindan.avengerz-japan.com/"},"publisher":{"@type":"Organization","name":"株式会社アベンジャーズ","url":"https://avengerz-japan.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"バックオフィスAI診断","item":"https://shindan.avengerz-japan.com/"},{"@type":"ListItem","position":2,"name":"税理士事務所の方へ","item":"https://shindan.avengerz-japan.com/zeirishi/"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -566,7 +572,7 @@ footer.site a:hover{color:var(--ai)}
       何人で、いまどこに時間がかかっていて、顧問先に何を聞かれているか。30分いただければ、やるならどこからかをお話しします。
       資料だけご覧になりたい場合も、そうおっしゃってください。無理にお話は進めません。
     </p>
-    <form class="leadform" id="leadform" method="post" accept-charset="UTF-8">
+    <form class="leadform" id="leadform" data-clarity-mask="true" method="post" accept-charset="UTF-8">
       <div style="position:absolute;left:-9999px" aria-hidden="true">
         <label>この欄は入力しないでください<input id="hp" tabindex="-1" autocomplete="off"></label>
       </div>
