@@ -25,7 +25,10 @@
      レポートでホスト名を条件にすれば診断サイトだけを見られる。
      ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");
+/* 計測の入口。広告ブロッカー等で gtag が読めていないときも、
+   ここで握りつぶして本体の動作を止めない。 */
+function track(n,p){try{gtag("event",n,p||{})}catch(e){}}</script>
 <!-- Clarity（どこで離脱したかを見るため）。補助金ナビと同じプロジェクト zqo3wc01as。
      ⚠️ 録画はMicrosoftのサーバーへ送られる。トップには「答えた内容はこの端末の
         中だけで計算します。サーバーには送りません」と書いてあるので、答えと結果、
@@ -750,6 +753,7 @@ const addOns=()=>A.tasks.filter(t=>!BASE_TASKS.includes(t))
 
 /* ========== 状態 ========== */
 let A={ind:null,pref:null,emp:null,tasks:[],kaikei:null,ai:null,zokujin:null,hours:-1};
+let DONE=false;   /* 完了をこの1回に限るための札。start() で下ろす。 */
 let qi=0, SAVE=0, NOW=0, AFTER=0, WAGE=2500, TOOL=0, SCORE=0, RANK="—", PLANTXT="";
 const $=id=>document.getElementById(id);
 const has=t=>A.tasks.includes(t);
@@ -761,7 +765,7 @@ $("chips").innerHTML=PAINS.map((p,i)=>`<button class="chip" onclick="fromPain(${
 function fromPain(i){A.tasks=PAINS[i].tasks.slice();start();}
 
 /* ========== 診断の進行 ========== */
-function start(){qi=0;$("top").style.display="none";$("result").style.display="none";$("quiz").style.display="block";render();window.scrollTo(0,0);}
+function start(){track("shindan_start");DONE=false;qi=0;$("top").style.display="none";$("result").style.display="none";$("quiz").style.display="block";render();window.scrollTo(0,0);}
 function restart(){A={ind:null,pref:null,emp:null,tasks:[],kaikei:null,ai:null,zokujin:null,hours:-1};$("bar2").style.display="none";$("result").style.display="none";$("top").style.display="block";window.scrollTo(0,0);}
 
 function render(){
@@ -802,15 +806,20 @@ function setNext(){
 function prev(){if(qi>0){qi--;render();window.scrollTo(0,0);}}
 function next(){
   if(qi<QUESTIONS.length-1){qi++;render();window.scrollTo(0,0);}
-  else{show();}
+  else{show("quiz");}
 }
 
 /* ========== 結果 ========== */
-function show(){
+function show(src){
   $("quiz").style.display="none";$("result").style.display="block";$("bar2").style.display="block";
   window.scrollTo(0,0);
   buildPrices();
   calc();
+  /* calc() のあとでないと SCORE と RANK がまだ入っていない。
+     src は "quiz"（最後まで解いた）か "shared"（保存したURLを開き直した）。
+     DONE で1回に絞る。pick() は選択の180ms後に next() を呼ぶので、
+     最後の問題で選択直後に「つぎへ」を押す／選び直すと show() が二度走る。 */
+  if(!DONE){DONE=true;track("shindan_complete",{source:src||"quiz",score:SCORE,rank:RANK});}
 }
 
 function scoreOf(k){const q=QUESTIONS.find(x=>x.k===k);const o=q.opts.find(x=>x.v===A[k]);return o&&o.s!==undefined?o.s:0;}
@@ -1044,6 +1053,7 @@ const FORM={
 };
 
 function openForm(){
+  track("lead_form_open",{score:SCORE,rank:RANK});
   const f=$("leadform");
   f.hidden=false;
   $("consultBtn").disabled=true;
@@ -1093,6 +1103,7 @@ document.addEventListener("submit",function(e){
 
   fetch(FORM.action,{method:"POST",mode:"no-cors",body:d})
     .then(()=>{ f.hidden=true; $("leaddone").hidden=false;
+                track("lead_submit",{page:"ippan",score:SCORE,rank:RANK});
                 $("leaddone").scrollIntoView({behavior:"smooth",block:"center"}); })
     .catch(()=>{ btn.disabled=false; btn.textContent="この内容で申し込む";
                  err.hidden=false;
@@ -1111,7 +1122,7 @@ function share(){
   if(!u.get("i"))return;
   A={ind:u.get("i"),pref:u.get("p"),emp:Number(u.get("e")),tasks:(u.get("t")||"").split(",").filter(Boolean),
      kaikei:Number(u.get("k")),ai:Number(u.get("a")),zokujin:Number(u.get("z")),hours:Number(u.get("h"))};
-  $("top").style.display="none";show();
+  $("top").style.display="none";show("shared");
 })();
 </script>
 </body></html>

@@ -25,7 +25,10 @@
      レポートでホスト名を条件にすれば診断サイトだけを見られる。
      ※ 補助金ナビ側は build.py の analytics_head() が同じものを出している。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L3CLM9H3YQ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L3CLM9H3YQ");
+/* 計測の入口。広告ブロッカー等で gtag が読めていないときも、
+   ここで握りつぶして本体の動作を止めない。 */
+function track(n,p){try{gtag("event",n,p||{})}catch(e){}}</script>
 <!-- Clarity（どこで離脱したかを見るため）。補助金ナビと同じプロジェクト zqo3wc01as。
      ⚠️ 録画はMicrosoftのサーバーへ送られる。トップには「答えた内容はこの端末の
         中だけで計算します。サーバーには送りません」と書いてあるので、答えと結果、
@@ -681,6 +684,7 @@ footer.site a:hover{color:var(--ai)}
 
    fetch(FORM.action,{method:"POST",mode:"no-cors",body:d})
      .then(()=>{ f.hidden=true; $("leaddone").hidden=false;
+                 track("lead_submit",{page:"zeirishi"});
                  $("leaddone").scrollIntoView({behavior:"smooth",block:"center"}); })
      .catch(()=>{ btn.disabled=false; btn.textContent="この内容で申し込む";
                   err.hidden=false;
