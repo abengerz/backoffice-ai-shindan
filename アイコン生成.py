@@ -16,12 +16,21 @@
   site/assets/og-zeirishi.png 同上（税理士事務所むけページ）
 
 絵柄の決めごと
-  地は #23272F の角丸タイル。補助金ナビ（kyushu-hojokin/build.py の
+  ファビコン類は #23272F の角丸タイル。補助金ナビ（kyushu-hojokin/build.py の
   build_icons）と同じ地・同じ配色で、兄弟サイトだと分かるようにする。
   ただし積み木の向きを変えてある。補助金ナビは横に3本（並ぶ＝一覧）、
   こちらは縦に3本の上り棒（測る＝スコア）。16pxでも潰れないよう、
   要素は3つまで、線は使わない。
+
+  og.png（診断トップ）はファビコンと別の絵柄にしてある。濃紺地に棒グラフ
+  という組み合わせは生成AIが出す共有カードの典型で、タイムラインで埋もれる
+  ため、2026-12-19 に新聞の全面広告に差し替えた（本人決裁）。白地・明朝・
+  横罫だけで、図版もグラデーションも使わない。見出しは凸版文久見出し明朝、
+  本文は凸版文久明朝。どちらも macOS 同梱で、置き場が OS 更新で変わるので
+  _find() が glob で拾い、無ければヒラギノ明朝に落とす。
+  og-zeirishi.png は従来の絵柄のまま（濃紺）。揃えるなら別途作り直すこと。
 """
+import glob
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +45,42 @@ FONTS = ["/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
          "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
          "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
          "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc"]
+
+
+PAPER = "#FCFBF7"   # og.png（新聞）の地
+BLACK = "#17191D"   # 見出しの墨
+
+# 置き場は OS 更新でハッシュごと変わるため glob で拾う。
+MINCHO_DISPLAY = [
+    "/System/Library/AssetsV2/com_apple_MobileAsset_Font*/*/AssetData/"
+    "ToppanBunkyuMidashiMinchoStdN-ExtraBold.otf",
+    "/System/Library/PrivateFrameworks/FontServices.framework/Versions/A/"
+    "Resources/Fonts/Subsets/ToppanBunkyuMidashiMinchoStdN-ExtraBold.otf",
+    "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc",
+]
+MINCHO_TEXT = [
+    "/System/Library/AssetsV2/com_apple_MobileAsset_Font*/*/AssetData/"
+    "ToppanBunkyuMinchoPr6N-Regular.otf",
+    "/System/Library/PrivateFrameworks/FontServices.framework/Versions/A/"
+    "Resources/Fonts/Subsets/ToppanBunkyuMinchoPr6N-Regular.otf",
+    "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc",
+]
+
+
+def _find(patterns):
+    for p in patterns:
+        hit = sorted(glob.glob(p))
+        if hit:
+            return hit[0]
+    return None
+
+
+def _track(dr, xy, text, font, fill, em):
+    """字間を開けて一文字ずつ置く。PIL に letter-spacing が無いため。"""
+    x, y = xy
+    for ch in text:
+        dr.text((x, y), ch, font=font, fill=fill)
+        x += dr.textlength(ch, font=font) + em
 
 
 def _font_path():
@@ -117,32 +162,43 @@ def build_og_zeirishi():
 
 
 def build_og():
-    from PIL import ImageFont
-    img, dr = _og_base()
+    """診断トップの共有カード。新聞の全面広告の体裁。
 
-    # 右側に上り棒。ファビコンと同じ絵柄を大きくしたもの。
-    # 罫を先に引いてから棒を載せる。順番を逆にすると罫が棒の上を横切る。
-    bx, by, bw, gap = 760, 470, 72, 34
-    for y in (by, by - 110, by - 190, by - 280):
-        dr.line([(735, y), (1120, y)], fill=(255, 255, 255), width=1)
-    for i, (h, c) in enumerate([(110, AI), (190, SKY), (280, WHITE)]):
-        x = bx + i * (bw + gap)
-        dr.rounded_rectangle([x, by - h, x + bw, by], radius=14, fill=c)
+    版面は左右96pxの余白で切る。上の二重罫・下の一本罫・見出し三行・
+    足の一行だけで、図版は入れない。数字も入れない（実測でない点数を
+    カードに刷ると、見た人には実績に読めてしまうため）。
+    """
+    from PIL import Image, ImageDraw, ImageFont
+    W, H, M = 1200, 630, 96
+    img = Image.new("RGB", (W, H), PAPER)
+    dr = ImageDraw.Draw(img)
 
-    fp = _font_path()
-    if not fp:
-        print("[warn] 日本語フォントが見つからないため OGP は図版のみ")
+    dr.rectangle([M, 62, W - M, 64], fill=BLACK)          # 上の太罫
+    dr.rectangle([M, 69, W - M, 69], fill=BLACK)          # 上の細罫
+    dr.rectangle([M, 524, W - M, 524], fill=(187, 187, 187))  # 下の罫
+
+    fd = _find(MINCHO_DISPLAY)
+    ft = _find(MINCHO_TEXT)
+    if not fd or not ft:
+        print("[warn] 明朝が見つからないため og.png は罫のみ")
     else:
-        f1 = ImageFont.truetype(fp, 60)
-        f2 = ImageFont.truetype(fp, 29)
-        f3 = ImageFont.truetype(fp, 24)
-        f4 = ImageFont.truetype(fp, 21)
-        dr.text((112, 128), "バックオフィスAI診断", font=f1, fill=WHITE)
-        dr.text((114, 212), "BACKOFFICE AI CHECK", font=f4, fill=SKY)
-        dr.text((112, 286), "いまのAI活用度が", font=f2, fill="#F2F4F5")
-        dr.text((112, 330), "100点満点のスコアで分かる", font=f2, fill="#F2F4F5")
-        dr.text((112, 424), "8問2分・登録不要", font=f3, fill=SKY)
-        dr.text((112, 470), "九州・沖縄の事業者向け｜AVENGERZ", font=f4, fill="#9AA3AC")
+        f_kick = ImageFont.truetype(ft, 20)
+        f_head = ImageFont.truetype(fd, 88)
+        f_foot = ImageFont.truetype(ft, 27)
+        f_url = ImageFont.truetype(_font_path() or ft, 19)
+
+        _track(dr, (M, 88), "九州・沖縄の事業者へ", f_kick, (122, 124, 127), 6)
+
+        # 行送りは見出しの1.28倍。三行で版面の中央をやや上に取る。
+        for i, line in enumerate(["経理の人が辞めたら", "回らない会社の、", "点数を出します。"]):
+            dr.text((M - 4, 162 + i * 113), line, font=f_head, fill=BLACK)
+
+        dr.text((M, 538), "バックオフィスAI診断　八問・二分・登録不要",
+                font=f_foot, fill="#23272F")
+        url = "shindan.avengerz-japan.com"
+        dr.text((W - M - dr.textlength(url, font=f_url), 545), url,
+                font=f_url, fill=(144, 145, 147))
+
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     img.save(os.path.join(OUT, "assets", "og.png"), "PNG", optimize=True)
     print("og.png written (1200x630)")
