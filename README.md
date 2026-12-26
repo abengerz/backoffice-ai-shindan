@@ -17,12 +17,28 @@ GitHub Pages。`main` に push すると `.github/workflows/deploy.yml` が `sit
 
 ```
 site/
-  index.html            診断（1ファイル完結。ビルド不要）
-  zeirishi/index.html   税理士事務所むけ
+  index.html            診断（1ファイル完結。手で編集する）
+  zeirishi/index.html   税理士事務所むけ（手で編集する）
+  ai-bpo/index.html     「AI BPOとは」    ← build_pages.py が作る
+  price/index.html      「料金の相場」     ← build_pages.py が作る
+  sitemap.xml                            ← build_pages.py が作る
   CNAME
 ```
 
-ビルドステップはない。HTMLを直接編集して push する。
+診断と税理士ページは、いまも**HTMLを直接編集して push** する。
+
+読み物ページ（ai-bpo・price）と sitemap.xml は `build_pages.py` が書き出す。
+**生成されたHTMLを手で直さないこと。**直すのは `build_pages.py` の中の本文で、
+直したら必ず走らせる。
+
+```
+python3 build_pages.py
+```
+
+ページを足すときは `build_pages.py` の `PAGES` に1行足す。サイトマップは自動で付いてくる。
+
+読み物ページを足した理由は `build_pages.py` の先頭に書いてある
+（2026-12-26。診断の2ページだけでは検索需要のある語に受け皿が無かった）。
 
 ## 入っていないもの
 
