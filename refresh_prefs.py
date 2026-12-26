@@ -274,7 +274,7 @@ def diff_lines(old, new):
         na, nb = len(a.get("IT関連", [])), len(b.get("IT関連", []))
         if na != nb:
             lines.append("  {} IT関連の制度: {}件 → {}件".format(p, na, nb))
-    return lines or ["  変わっていません"]
+    return lines or ["  数字に変わりはありません"]
 
 
 def main():
@@ -290,7 +290,11 @@ def main():
 
     today = datetime.date.today().isoformat()
     new = {
-        "_取得日": today,
+        # 確認日は毎回の実行で更新する（ページに出すのはこちら。読む人が知りたいのは
+        # 「いつ時点の数字か」であって「いつ変わったか」ではない）。
+        # 更新日は、数字が実際に動いたときだけ進める。
+        "_確認日": today,
+        "_更新日": today,
         "_出典": {
             "最低賃金": "厚生労働省「地域別最低賃金の全国一覧」 " + wage_url,
             "健康保険料率": "全国健康保険協会（協会けんぽ）{} 都道府県単位保険料率 {}".format(
@@ -313,9 +317,18 @@ def main():
 
     old = json.load(io.open(OUT, encoding="utf-8")) if os.path.exists(OUT) else None
     sanity(new, old)
+
+    moved = (not old or old.get("県") != new["県"]
+             or old.get("_全国共通") != new["_全国共通"])
+    if not moved:
+        # 数字が動いていなければ、更新日は前のまま。確認日だけ進む。
+        new["_更新日"] = old.get("_更新日") or old.get("_取得日") or today
+
     print("\n差分:")
     for ln in diff_lines(old, new):
         print(ln)
+    if not moved:
+        print("  （確認日だけ {} に進めます。ページの日付が新しくなります）".format(today))
 
     if dry:
         return 0
