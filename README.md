@@ -21,6 +21,7 @@ site/
   zeirishi/index.html   税理士事務所むけ（手で編集する）
   ai-bpo/index.html     「AI BPOとは」    ← build_pages.py が作る
   price/index.html      「料金の相場」     ← build_pages.py が作る
+  pref/<県>/index.html  県別の数字（8県） ← build_pages.py が作る
   sitemap.xml                            ← build_pages.py が作る
   CNAME
 ```
@@ -44,3 +45,19 @@ python3 build_pages.py
 
 料金の根拠、プラン設計の経緯、料金一覧PDF、フォーム作成スクリプトは
 社内資料なのでこのリポジトリに入れていない（`.gitignore` 参照）。
+
+## 県別ページの数字を取り直す
+
+`data/prefs.json` に、最低賃金・協会けんぽの料率・補助金の数が入っている。
+取得日と出典も同じファイルに書いてある。**手で直さず、元のデータから取り直すこと。**
+
+| 数字 | 変わる時期 | 取得元 |
+|---|---|---|
+| 最低賃金 | 毎年10〜12月（県ごとに発効日が違う） | 厚労省「地域別最低賃金全国一覧」のPDF |
+| 協会けんぽの料率 | 毎年3月分（4月納付分）から | 協会けんぽの都道府県単位保険料率 |
+| 補助金の件数 | 巡回のたび | kyushu-hojokin の `data/municipal.json` |
+
+最低賃金と料率は `minamikyushu-navi/fetch.py` が同じ出典を叩いている。
+あちらは宮崎・鹿児島の2県ぶんだけなので、8県ぶん取るときは厚労省のPDFから拾う。
+
+数字が古いまま公開されているのがいちばんまずい。ページには取得日を出してある。

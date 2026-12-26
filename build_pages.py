@@ -28,7 +28,7 @@
   自社の金額はこのページに書かない。規模で変わるので診断で出す。
   べた書きすると site/index.html の定数と食い違ったまま残る（料金の連動表.md 参照）。
 """
-import datetime, io, os, re
+import datetime, io, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -99,6 +99,10 @@ tr:last-child td{border-bottom:none}
  padding:28px;margin:34px 0 10px;text-align:center}
 .cta h2{border:none;padding:0;margin:0 0 8px;font-size:19px}
 .cta p{font-size:14px;margin:0 0 18px}
+.prefs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.prefs a{display:inline-block;padding:8px 14px;border:1px solid var(--line);
+border-radius:999px;font-size:14px;text-decoration:none;color:var(--ink)}
+.prefs a:hover{border-color:var(--ai);color:var(--ai)}
 .src{font-size:12.5px;color:var(--ink-40)}
 .src a{text-decoration:underline;text-underline-offset:2px}
 .src li{margin:0 0 4px}
@@ -272,6 +276,8 @@ AIを挟む意味が出るのは、転記・突き合わせ・確認のように
 国のオープンデータと282自治体の公式サイトから集めたものを無料で公開しています。
 制度ごとに要件が違うので、該当するかどうかは公式ページでご確認ください。</p>
 
+PREF_NAV
+
 CTA_SLOT
 """
 
@@ -329,6 +335,8 @@ PRICE_BODY = """
 <b>8問の診断で、自社の場合の月額と、いま何時間かかっているかを出す</b>形にしています。
 登録は要りません。</p>
 
+PREF_NAV
+
 CTA_SLOT
 
 <h2>出典</h2>
@@ -344,6 +352,13 @@ CTA_SLOT
 </ul>
 """
 
+
+PREF_NAV = """
+<h2>県別の数字</h2>
+<p>最低賃金・社会保険の料率・使える補助金は県ごとに違います。
+九州・沖縄8県ぶんを、それぞれのページにまとめました。括弧の中は最低賃金です。</p>
+PREFLINKS_SLOT
+"""
 
 PAGES = [
     dict(path="ai-bpo/index.html", url="ai-bpo/",
@@ -379,12 +394,15 @@ def build():
     made = []
     for p in PAGES:
         body = p["body"].replace("HOJOKIN_URL", HOJOKIN)
+        body = body.replace("PREF_NAV", PREF_NAV.replace(
+            "PREFLINKS_SLOT", pref_links()))
         body = body.replace("CTA_SLOT", cta(p["cta"][0], p["cta"][1]))
         schema = crumbs_ld([("バックオフィスAI診断", BASE + "/"),
                             (p["crumb"], BASE + "/" + p["url"])])
         made.append(write(p["path"], layout(
             p["url"], p["title"], p["desc"], p["eyebrow"],
             p["h1"], p["lede"], body, p["crumb"], schema)))
+    made += build_prefs()
     sitemap()
     for path, n in made:
         print("  {:<24} {:,}バイト".format(path, n))
@@ -398,7 +416,9 @@ def sitemap():
     もともと手書きだったが、ページが増えると足し忘れるのでここで作る。
     lastmod は、そのHTMLを最後に書き換えた日（ファイルの更新日）に合わせる。
     """
-    urls = [("", "1.0"), ("zeirishi/", "0.8")] + [(p["url"], "0.7") for p in PAGES]
+    urls = ([("", "1.0"), ("zeirishi/", "0.8")]
+            + [(p["url"], "0.7") for p in PAGES]
+            + [("pref/{}/".format(w["slug"]), "0.6") for w in PREFS["県"].values()])
     rows = []
     for u, pri in urls:
         f = os.path.join(SITE, u, "index.html")
@@ -413,6 +433,299 @@ def sitemap():
         '  ページを足すときは build_pages.py の PAGES に1行足す。\n-->\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(rows) + "\n</urlset>\n")
+
+
+
+# ====================================================== 3. 県別ページ
+# 中身が同じページを8枚並べると、検索エンジンから見れば誘導ページでしかない。
+# 県ごとに本当に違う一次データ（最低賃金・協会けんぽの料率・その県で集めた
+# 補助金の数）を載せられるぶんだけ作る。data/prefs.json に取得日と出典を
+# 書いてあるので、数字が古くなったらそこを取り直す。
+# 最低賃金は毎年10〜12月、協会けんぽの料率は毎年3月分から変わる。
+
+PREFS = json.load(io.open(os.path.join(ROOT, "data", "prefs.json"), encoding="utf-8"))
+HOJOKIN_PREF = "https://hojokin.avengerz-japan.com/pref/{}/"
+WORK_H = 160          # 試算に使う月の労働時間
+NENKIN = 18.3         # 厚生年金保険料率（全国一律）
+
+
+def hitohi(pref):
+    """最低賃金ちょうどで1人雇ったときの、会社が払う額のざっくり試算。
+
+    標準報酬月額の等級表ではなく、月額賃金にそのまま料率を掛けている。
+    等級に当てはめると数百円ずれるので、ページにもその旨を書くこと。
+    介護保険（40歳以上）・雇用保険・労災・賞与・交通費は入れていない。
+    """
+    w = PREFS["県"][pref]
+    base = w["最低賃金"] * WORK_H
+    kenpo = round(base * w["健保料率"] / 100 / 2)      # 労使折半
+    nenkin = round(base * NENKIN / 100 / 2)
+    return base, kenpo, nenkin, base + kenpo + nenkin
+
+
+def pref_body(pref):
+    w = PREFS["県"][pref]
+    n = pref[:-1]                                      # 「福岡県」→「福岡」
+    base, kenpo, nenkin, total = hitohi(pref)
+    up_pct = round(w["最低賃金_引上げ"] / w["最低賃金_前年"] * 100, 1)
+    kenpo_dir = ("下がりました" if w["健保料率"] < w["健保料率_前年度"]
+                 else ("上がりました" if w["健保料率"] > w["健保料率_前年度"] else "据え置きです"))
+    hoj = HOJOKIN_PREF.format(w["slug"])
+    return f"""
+<p>{pref}で経理や総務を人に任せるか、外に出すかを決めるとき、
+先に見ておいたほうがいい数字が3つあります。
+<b>最低賃金</b>、<b>社会保険の料率</b>、<b>使える補助金</b>です。
+どれも県ごとに違います。{PREFS["_取得日"].replace("-", "年", 1).replace("-", "月") + "日"}に公的な資料から取りました。</p>
+
+<h2>{pref}の最低賃金</h2>
+<table>
+<tbody>
+<tr><td>時間額</td><td><b>{w["最低賃金"]:,}円</b></td></tr>
+<tr><td>前年度</td><td>{w["最低賃金_前年"]:,}円（{w["最低賃金_引上げ"]}円の引上げ・{up_pct}%）</td></tr>
+<tr><td>発効日</td><td><b>{w["最低賃金_発効日"]}</b></td></tr>
+</tbody></table>
+INSIGHT_SLOT
+<p>九州・沖縄は<b>発効日が県ごとに1〜2か月ずれます</b>。
+複数の県に事業場がある会社は、給与計算の単価を切り替える日を県ごとに分ける必要があります。
+同じ月に全県いっせいに変わるわけではありません。</p>
+
+<h2>{pref}の健康保険料率（協会けんぽ）</h2>
+<table>
+<tbody>
+<tr><td>令和8年度</td><td><b>{w["健保料率"]}%</b></td></tr>
+<tr><td>令和7年度</td><td>{w["健保料率_前年度"]}%（{kenpo_dir}）</td></tr>
+<tr><td>介護保険料率（40〜64歳）</td><td>{PREFS["_全国共通"]["介護保険料率"]}%（全国一律）</td></tr>
+<tr><td>子ども・子育て支援金</td><td>{PREFS["_全国共通"]["子ども・子育て支援金"]}%（全国一律）</td></tr>
+<tr><td>厚生年金</td><td>{NENKIN}%（全国一律）</td></tr>
+</tbody></table>
+KENPO_SLOT
+
+<h2>1人雇うと、会社はいくら払うか</h2>
+<p>{pref}の最低賃金ちょうどで、月{WORK_H}時間働いてもらった場合の概算です。</p>
+<table>
+<thead><tr><th>項目</th><th>月額</th></tr></thead>
+<tbody>
+<tr><td>賃金（{w["最低賃金"]:,}円 × {WORK_H}時間）</td><td>{base:,}円</td></tr>
+<tr><td>健康保険の会社負担（{w["健保料率"]}% の半分）</td><td>{kenpo:,}円</td></tr>
+<tr><td>厚生年金の会社負担（{NENKIN}% の半分）</td><td>{nenkin:,}円</td></tr>
+<tr><td><b>会社が払う額</b></td><td><b>約{total:,}円</b></td></tr>
+</tbody></table>
+<div class="note">標準報酬月額の等級表ではなく、賃金にそのまま料率を掛けた概算です。
+等級に当てはめると数百円ずれます。介護保険料（40歳以上）・雇用保険・労災保険・賞与・
+交通費・採用にかかる費用は入れていません。実際の計算は社会保険労務士にご確認ください。</div>
+<p>これが、経理を人に任せる場合の下限です。<b>{pref}の最低賃金で、1人分で月{total//10000}万円前後。</b>
+この金額と、外に出した場合の金額を並べて比べるのが出発点になります。
+外に出す側の相場は<a href="/price/">料金の相場</a>にまとめました。</p>
+
+<h2>{pref}で使える補助金</h2>
+<p>当社が運営している<a href="{hoj}"><b>九州補助金ナビ</b></a>では、
+{pref}の<b>{w["補助金_自治体数"]}市区町村から{w["補助金_件数"]:,}件</b>の独自制度を集めています
+（{PREFS["_取得日"]}時点）。国のオープンデータに載らない、自治体が単独で公募しているものです。
+ソフトの導入や業務の見直しが対象になる制度もあります。</p>
+<p>このうち、<b>デジタル化や業務効率化に関係する制度</b>を抜き出すと次のとおりです
+（上限額の大きい順）。制度名に「DX」「デジタル」「システム」「生産性向上」などが
+入っているものを拾いました。</p>
+IT_SLOT
+<p>{pref}の中で、制度の数そのものが多い自治体は次のとおりです。</p>
+MUNI_SLOT
+<p>要件は制度ごとに違います。同じ市町村でも、年度によって公募が無い制度もあります。
+該当するかどうかは、必ず各自治体の公式ページでご確認ください。</p>
+
+<h2>ほかの県の数字</h2>
+<p>同じ3つの数字を、九州・沖縄のほかの県ぶんも並べています。括弧の中は最低賃金です。</p>
+PREFLINKS_SLOT
+
+CTA_SLOT
+
+<h2>出典</h2>
+<ul class="src">
+<li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/" rel="nofollow" target="_blank">地域別最低賃金の全国一覧（厚生労働省）</a></li>
+<li><a href="https://www.kyoukaikenpo.or.jp/g7/cat330/sb3130/r08/" rel="nofollow" target="_blank">令和8年度の都道府県単位保険料率（全国健康保険協会）</a></li>
+<li><a href="{hoj}" rel="noopener">{pref}の補助金・助成金（九州補助金ナビ）</a></li>
+</ul>
+"""
+
+
+def build_prefs():
+    made = []
+    for pref, w in PREFS["県"].items():
+        n, slug = pref[:-1], w["slug"]
+        url = "pref/{}/".format(slug)
+        body = pref_body(pref)
+        body = body.replace("INSIGHT_SLOT", pref_insight(pref))
+        body = body.replace("PREFLINKS_SLOT", pref_links(exclude=pref))
+        body = body.replace("IT_SLOT", pref_it_block(pref))
+        body = body.replace("MUNI_SLOT", pref_muni_block(pref))
+        body = body.replace("KENPO_SLOT", "")
+        body = body.replace("CTA_SLOT", cta(
+            "{}の自社の場合は、2分で出します".format(n),
+            "8つの質問に答えると、いまのAI活用度と、どの業務をいくらで任せられるかが出ます。"
+            "{}で使える補助金も一緒に表示します。登録は要りません。".format(n)))
+        schema = crumbs_ld([("バックオフィスAI診断", BASE + "/"),
+                            ("{}の経理代行".format(n), BASE + "/" + url)])
+        made.append(write(url + "index.html", layout(
+            url,
+            "{}の経理代行・記帳代行｜最低賃金と社会保険から見た相場｜AVENGERZ".format(n),
+            "{}の最低賃金は{:,}円（{}発効）、協会けんぽの健康保険料率は{}%です。"
+            "最低賃金で1人雇うと会社はいくら払うか、外に出す場合の相場はいくらかを並べました。"
+            "{}の市区町村の補助金{:,}件も案内しています。".format(
+                n, w["最低賃金"], w["最低賃金_発効日"], w["健保料率"], n, w["補助金_件数"]),
+            slug.upper(),
+            "{}で経理を、<br>雇うか外に出すかを決める数字".format(n),
+            "人を1人増やすのと、外に出すのと、どちらがいくらかかるか。"
+            "{}の数字で並べました。".format(n),
+            body, "{}の経理代行".format(n), schema)))
+    return made
+
+
+
+
+def rank_of(key, pref, reverse=True):
+    """8県の中での順位。reverse=True なら大きいほうが1位。"""
+    xs = sorted(PREFS["県"].items(), key=lambda kv: kv[1][key], reverse=reverse)
+    for i, (p, _) in enumerate(xs, 1):
+        if p == pref:
+            return i, len(xs)
+    return 0, len(xs)
+
+
+def pref_insight(pref):
+    """その県の数字が8県の中でどこにいるかを、県ごとに違う文にする。
+
+    同じ型の文章を8枚並べると、数字だけ差し替えた複製ページになる。
+    実際に順位や前年比が県ごとに違うので、そこから文を組む。
+    """
+    w = PREFS["県"][pref]
+    n = pref[:-1]
+    ws = {p: v["最低賃金"] for p, v in PREFS["県"].items()}
+    ks = {p: v["健保料率"] for p, v in PREFS["県"].items()}
+    ds = {p: v["最低賃金_発効日ISO"] for p, v in PREFS["県"].items()}
+    s = []
+
+    # 最低賃金の位置
+    wr, tot = rank_of("最低賃金", pref)
+    hi = max(ws, key=ws.get); lo = min(ws, key=ws.get)
+    if wr == 1:
+        s.append("{}の{:,}円は、九州・沖縄8県で<b>いちばん高い</b>額です。"
+                 "いちばん低い{}（{:,}円）との差は{}円で、月{}時間だと{:,}円になります。"
+                 .format(n, ws[pref], lo[:-1], ws[lo], ws[pref] - ws[lo],
+                         WORK_H, (ws[pref] - ws[lo]) * WORK_H))
+    elif wr == tot:
+        s.append("{}の{:,}円は、九州・沖縄8県で<b>いちばん低い</b>額です。"
+                 "いちばん高い{}（{:,}円）との差は{}円で、月{}時間だと{:,}円の差になります。"
+                 .format(n, ws[pref], hi[:-1], ws[hi], ws[hi] - ws[pref],
+                         WORK_H, (ws[hi] - ws[pref]) * WORK_H))
+    else:
+        s.append("{}の{:,}円は8県で{}番目です。最も高い{}（{:,}円）とは{}円差、"
+                 "最も低い{}（{:,}円）とは{}円差です。"
+                 .format(n, ws[pref], wr, hi[:-1], ws[hi], ws[hi] - ws[pref],
+                         lo[:-1], ws[lo], ws[pref] - ws[lo]))
+
+    # 発効日の位置
+    early = min(ds, key=ds.get); late = max(ds, key=ds.get)
+    if ds[pref] == ds[late]:
+        s.append("発効日の{}は、8県で<b>いちばん遅い</b>切り替えです。"
+                 "いちばん早い{}より{}か月ほど後になります。"
+                 .format(w["最低賃金_発効日"], early[:-1],
+                         max(1, (int(ds[late][5:7]) - int(ds[early][5:7])))))
+    elif ds[pref] == ds[early]:
+        s.append("発効日の{}は、8県で<b>いちばん早い</b>切り替えです。"
+                 "最も遅い{}とは{}か月ほどずれます。"
+                 .format(w["最低賃金_発効日"], late[:-1],
+                         max(1, (int(ds[late][5:7]) - int(ds[early][5:7])))))
+    else:
+        s.append("発効日は{}です。8県の中では{}（{}）から{}（{}）の間に散らばっていて、"
+                 "同じ月に揃いません。"
+                 .format(w["最低賃金_発効日"], early[:-1], PREFS["県"][early]["最低賃金_発効日"],
+                         late[:-1], PREFS["県"][late]["最低賃金_発効日"]))
+
+    # 健保料率の位置
+    kr, _ = rank_of("健保料率", pref, reverse=False)      # 低いほうが1位
+    klo = min(ks, key=ks.get); khi = max(ks, key=ks.get)
+    diff = round(w["健保料率"] - w["健保料率_前年度"], 2)
+    if kr == 1:
+        s.append("健康保険料率{}%は、8県で<b>いちばん低い</b>料率です。"
+                 "いちばん高い{}（{}%）とは{}ポイント違います。"
+                 .format(w["健保料率"], khi[:-1], ks[khi],
+                         round(ks[khi] - ks[klo], 2)))
+    elif kr == len(ks):
+        s.append("健康保険料率{}%は、8県で<b>いちばん高い</b>料率です。"
+                 "いちばん低い{}（{}%）とは{}ポイント違い、"
+                 "同じ給与でも会社負担が変わります。"
+                 .format(w["健保料率"], klo[:-1], ks[klo], round(ks[khi] - ks[klo], 2)))
+    else:
+        s.append("健康保険料率{}%は8県で{}番目の低さです。"
+                 "{}の{}%から{}の{}%まで開きがあります。"
+                 .format(w["健保料率"], kr, klo[:-1], ks[klo], khi[:-1], ks[khi]))
+    if diff < 0:
+        s.append("前年度の{}%からは{}ポイント下がりましたが、"
+                 "子ども・子育て支援金{}%が別に乗るため、負担が軽くなったとは限りません。"
+                 .format(w["健保料率_前年度"], abs(diff),
+                         PREFS["_全国共通"]["子ども・子育て支援金"]))
+    elif diff == 0:
+        s.append("前年度から据え置きです。8県の中では珍しく、動いていません。")
+    else:
+        s.append("前年度の{}%から{}ポイント上がっています。"
+                 .format(w["健保料率_前年度"], diff))
+    return "".join("<p>{}</p>".format(x) for x in s)
+
+
+def pref_muni_block(pref):
+    """その県で制度を多く載せている自治体。県ごとに中身がまったく違う。"""
+    w = PREFS["県"][pref]
+    rows = "".join(
+        "<tr><td>{}</td><td>{}件</td></tr>".format(m, c) for m, c in w["主な自治体"])
+    return ('<table><thead><tr><th>自治体</th><th>集めた制度の数</th></tr></thead>'
+            '<tbody>{}</tbody></table>'.format(rows))
+
+
+
+
+def man(yen):
+    """6000000 → 600万円。0 は空。"""
+    if not yen:
+        return ""
+    if yen >= 100000000:
+        return "{:,.1f}億円".format(yen / 100000000).replace(".0億", "億")
+    return "{:,}万円".format(int(yen / 10000))
+
+
+def pref_it_block(pref):
+    """その県で出ている、デジタル・業務効率化まわりの制度。
+
+    制度の説明文は載せない。九州補助金ナビ側に書いてあるものを写すと、
+    自社のサイト同士で同じ文章が並ぶことになる。ここでは制度名と自治体と
+    上限額だけを並べて、詳しくはナビ側を見てもらう。
+    """
+    w = PREFS["県"][pref]
+    rows = w.get("IT関連", [])
+    if not rows:
+        return ""
+    tr = ""
+    for r in rows:
+        name = r["title"]
+        if len(name) > 38:
+            name = name[:37] + "…"
+        link = ('<a href="https://hojokin.avengerz-japan.com/muni/{}/">{}</a>'
+                .format(r["slug"], r["muni"]) if r["slug"] else r["muni"])
+        tr += "<tr><td>{}</td><td>{}</td><td>{}</td></tr>".format(
+            link, name, man(r["max"]) or "—")
+    return ('<table><thead><tr><th>自治体</th><th>制度名</th><th>上限</th></tr></thead>'
+            '<tbody>{}</tbody></table>'.format(tr))
+
+
+
+
+def pref_links(exclude=None):
+    """県別ページへのリンク。孤立したページはクロールされないので、
+    読み物ページと県別ページの両方から互いに張っておく。"""
+    xs = []
+    for p, w in PREFS["県"].items():
+        if p == exclude:
+            continue
+        xs.append('<a href="/pref/{}/">{}（{:,}円）</a>'.format(
+            w["slug"], p[:-1], w["最低賃金"]))
+    return '<p class="prefs">{}</p>'.format("".join(xs))
 
 
 if __name__ == "__main__":
