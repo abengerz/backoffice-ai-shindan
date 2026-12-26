@@ -1,0 +1,82 @@
+# 県別ページの数字（最低賃金・協会けんぽの料率・補助金の件数）を
+# 一次ソースから取り直す。変わっていればコミットして、サイトを出し直す。
+#
+# 数字が古いまま公開されているのがいちばんまずいので、人が気づくのを待たない。
+# 最低賃金は毎年10〜12月、協会けんぽの料率は毎年3月分から変わる。補助金は毎日動く。
+#
+# refresh_prefs.py は、読み違えた数字を弾く歯止めを持っている。
+# 1つでも取れなければ何も書かずに異常終了するので、失敗したらここが赤くなる。
+name: 県別ページの数字を取り直す
+
+on:
+  schedule:
+    # 毎週月曜 05:17 JST（UTC 20:17 日曜）。GitHubの予約は数時間遅れることがある。
+    - cron: "17 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # 出し直しのワークフローを呼ぶため
+
+concurrency:
+  group: refresh-prefs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: PDFを読むライブラリを入れる
+        run: pip install --quiet pymupdf
+
+      - name: 一次ソースから取り直す
+        run: python3 refresh_prefs.py | tee /tmp/refresh.log
+
+      - name: ページを作り直す
+        run: python3 build_pages.py
+
+      - name: 変わっていればコミットする
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "変わっていません。コミットしません。"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          {
+            echo "県別ページの数字を取り直す（自動）"
+            echo
+            sed -n '/^差分:/,$p' /tmp/refresh.log
+            echo
+            echo "出典と取得日は data/prefs.json に入っています。"
+          } | git commit -q -F -
+          git push
+
+      - name: サイトを出し直す
+        if: steps.commit.outputs.changed == 'yes'
+        # bot が GITHUB_TOKEN で push しても他のワークフローは動かない仕様なので、
+        # 出し直しはここから明示的に呼ぶ。
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 結果をまとめに出す
+        if: always()
+        run: |
+          {
+            echo "## 県別ページの数字"
+            echo
+            echo '```'
+            cat /tmp/refresh.log 2>/dev/null || echo "取得に失敗しました（上のログを見てください）"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
