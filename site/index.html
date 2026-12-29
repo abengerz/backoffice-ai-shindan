@@ -156,6 +156,15 @@ nav.main a:hover{color:var(--ai)}
 .pains{padding:46px 0 70px}
 .pains h2{font-family:var(--serif);font-size:19px;letter-spacing:.03em;margin:0 0 6px}
 .pains p.lead{color:var(--ink-55);font-size:13.5px;margin:0 0 20px}
+/* 県別ページへの入口。孤立したページはGoogleに見つけてもらえないので、
+   トップからも必ず辿れるようにしておく（2026-12-29）。 */
+.prefs-sec{padding:0 0 56px}
+.prefs-sec h2{font-family:var(--serif);font-size:19px;letter-spacing:.03em;margin:0 0 6px}
+.prefs-sec p.lead{color:var(--ink-55);font-size:13.5px;margin:0}
+.prefs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.prefs a{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;
+         font-size:13.5px;color:var(--ink-70);background:var(--paper-2)}
+.prefs a:hover{border-color:var(--ai);color:var(--ai)}
 .chipwrap{display:flex;flex-wrap:wrap;gap:9px}
 .chip{border:1px solid var(--rule);background:var(--paper-2);border-radius:999px;padding:9px 17px;font-size:13.5px;cursor:pointer;transition:.18s var(--ease);font-family:var(--sans);color:var(--ink-70);text-align:left}
 .chip:hover{border-color:var(--ai);color:var(--ai);box-shadow:var(--sh-up);transform:translateY(-1px)}
@@ -581,6 +590,21 @@ footer.site a:hover{color:var(--ai)}
     <button class="btn ghost sm" onclick="restart()">もう一度、条件を変えて診断する</button>
   </div>
 
+</div></section>
+
+<section class="prefs-sec"><div class="wrap">
+  <h2>県ごとの数字を見る</h2>
+  <p class="lead">最低賃金・社会保険料率・市区町村の補助金の件数を、県ごとにまとめています。</p>
+  <p class="prefs">
+    <a href="/pref/fukuoka/">福岡県</a>
+    <a href="/pref/saga/">佐賀県</a>
+    <a href="/pref/nagasaki/">長崎県</a>
+    <a href="/pref/kumamoto/">熊本県</a>
+    <a href="/pref/oita/">大分県</a>
+    <a href="/pref/miyazaki/">宮崎県</a>
+    <a href="/pref/kagoshima/">鹿児島県</a>
+    <a href="/pref/okinawa/">沖縄県</a>
+  </p>
 </div></section>
 
 <footer class="site"><div class="wrap">

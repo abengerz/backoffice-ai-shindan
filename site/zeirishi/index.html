@@ -268,6 +268,16 @@ footer.site{border-top:1px solid var(--rule);padding:40px 0 60px;color:var(--ink
 footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer.site a:hover{color:var(--ai)}
 .disc{color:var(--ink-40);font-size:12.5px;line-height:1.8;margin-top:28px}
+
+/* 県別ページへの入口。孤立したページはGoogleに見つけてもらえないので、
+   インデックスされているページからも必ず辿れるようにしておく（2026-12-29）。 */
+.prefs-sec{padding:0 0 56px}
+.prefs-sec h2{font-family:var(--serif);font-size:19px;letter-spacing:.03em;margin:0 0 6px}
+.prefs-sec p.lead{color:var(--ink-55);font-size:13.5px;margin:0}
+.prefs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.prefs a{display:inline-block;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;
+         font-size:13.5px;color:var(--ink-70);background:var(--paper-2)}
+.prefs a:hover{border-color:var(--ai);color:var(--ai)}
 </style>
 </head>
 <body>
@@ -625,6 +635,21 @@ footer.site a:hover{color:var(--ai)}
   <p class="disc">
     表示はすべて税別です。記載の料金・料率は2026年12月13日現在のもので、予告なく変更する場合があります。<br>
     当社は税理士事務所ではありません。税務代理・税務書類の作成・税務相談は行いません。記帳、経理事務、AIの構築・運用支援のみを提供します。
+  </p>
+</div></section>
+
+<section class="prefs-sec"><div class="wrap">
+  <h2>県ごとの数字を見る</h2>
+  <p class="lead">顧問先の人件費にかかわる数字です。最低賃金・社会保険料率・市区町村の補助金の件数を、県ごとにまとめています。</p>
+  <p class="prefs">
+    <a href="/pref/fukuoka/">福岡県</a>
+    <a href="/pref/saga/">佐賀県</a>
+    <a href="/pref/nagasaki/">長崎県</a>
+    <a href="/pref/kumamoto/">熊本県</a>
+    <a href="/pref/oita/">大分県</a>
+    <a href="/pref/miyazaki/">宮崎県</a>
+    <a href="/pref/kagoshima/">鹿児島県</a>
+    <a href="/pref/okinawa/">沖縄県</a>
   </p>
 </div></section>
 
